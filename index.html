@@ -1,0 +1,611 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lern-Tests Emilia &amp; Lukas · Version 10</title>
+<style>
+:root{--ac:#2d7ff9;--bg:#f4f8ff;--lt:#cfe3ff}
+body{font-family:Arial,sans-serif;max-width:820px;margin:auto;padding:12px;background:var(--bg)}
+body.l{--ac:#7a3cf0;--bg:#f6f1ff;--lt:#e3d6ff}
+h1{text-align:center;margin:6px}.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px}
+button{font-size:18px;padding:10px 18px;border:0;border-radius:12px;background:var(--ac);color:#fff;cursor:pointer}
+button.g{background:#1a9c46}button.gr{background:#888}button.sb{font-size:14px;padding:5px 10px;background:#888;margin-top:4px}
+.tabs button,.lvb button{background:#d5dbe6;color:#222}.tabs button.on,.lvb button.on{background:var(--ac);color:#fff}
+.lvb button{font-size:16px;padding:7px 14px}
+#home{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.av{width:200px;padding:24px 10px;border-radius:24px;text-align:center;cursor:pointer;color:#fff;box-shadow:0 3px 10px #0003}
+.av .e{font-size:90px;line-height:1.1}.av .n{font-size:28px;font-weight:bold}.av .k{font-size:16px;opacity:.9}
+.av.e1{background:#2d7ff9}.av.l1{background:#7a3cf0}
+#app{display:none}
+.t{background:#fff;border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 1px 4px #0002;font-size:19px;line-height:1.8}
+.t.ok{border-left:8px solid #1a9c46}.t.no{border-left:8px solid #d22}
+.txt{background:#fffbe6;padding:10px;border-radius:8px;font-size:20px;margin:6px 0}
+input[type=text]{font-size:19px;padding:4px 6px;border:2px solid #9ab;border-radius:8px;width:70px;text-align:center}
+input.w{width:110px}select{font-size:18px;padding:3px;border:2px solid #9ab;border-radius:8px;background:#fff}
+table.h{border-collapse:collapse;width:100%;max-width:600px;table-layout:fixed}
+table.h td{border:1px solid #333;height:38px;padding:0;text-align:center;font-size:15px}
+table.h td input{width:100%;box-sizing:border-box;border:0;border-radius:0;background:transparent;height:36px;padding:0;font-size:16px}
+table.z{border-collapse:collapse;margin:6px 0;font-size:24px;font-family:monospace}
+table.z td{width:38px;height:42px;text-align:center;padding:0}table.z tr.ln td{border-top:3px solid #222}
+table.z tr.carry td{height:20px;font-size:13px;color:#5a3b9a;font-weight:bold}
+input.dg{width:32px!important;font-size:22px!important;padding:2px!important}
+.bl{background:#ffe48a}
+.opt{display:inline-block;margin:3px 4px;padding:6px 14px;border:2px solid #9ab;border-radius:20px;cursor:pointer;background:#fff;font-size:18px}
+.opt.sel{background:var(--lt);border-color:var(--ac)}.opt small{color:var(--ac);font-weight:bold;margin-left:4px}
+.hfbox{display:block;margin-top:6px;padding:8px;background:#fff7e0;border:2px dashed #e0a800;border-radius:10px;font-size:17px}
+.hfbox.miss{border-color:#d22;background:#ffe0e0}
+.lo{display:none;color:#0a8a2a;font-weight:bold}.chk .no .lo{display:block}
+.sol{display:none;margin-top:6px;color:#0a8a2a;font-weight:bold}.sol.show,.chk .sol{display:block}
+.rfs{padding:6px 0;border-bottom:1px dashed #ccd}.rfs:last-child{border:0}
+#rfw{font-family:monospace;font-size:26px;letter-spacing:6px;text-align:center;background:var(--lt);border-radius:10px;padding:6px;margin:8px 0}
+.win{display:none;text-align:center;font-size:26px;color:#1a9c46;font-weight:bold}
+#sc{text-align:center;font-size:24px;font-weight:bold;line-height:1.4}#sc .big{font-size:44px}.hint{color:#666;font-size:14px;text-align:center}
+.f-ok{background:#c8f5d4!important}.f-no{background:#ffd0d0!important}
+.sent{background:#fffbe6;padding:8px 10px;border-radius:8px;font-size:21px;margin:4px 0}
+.dek div{margin:2px 0}
+.wl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.wl>.wp{flex:1 1 240px}.ww{width:min(100%,333px)}
+.wg{border-collapse:collapse;table-layout:fixed;width:100%;margin:4px 0}
+.wg td{padding:0;border:1px solid #9db7ce}
+.wg input{box-sizing:border-box;width:100%;height:36px;border:0;border-radius:0;padding:0;background:#f8fcff;font-size:18px;text-align:center}
+.wg tr:first-child input{height:22px;font-size:12px;color:#5a3b9a}
+.wg input:focus{outline:3px solid #7a3cf0;position:relative}
+.sym{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.sym button{font-size:20px;min-width:38px;padding:5px 8px;background:#5a3b9a}
+#hv{display:none}.hrow{display:block;width:100%;text-align:left;background:#fff;color:#222;border:2px solid #ccd;border-radius:12px;margin:8px 0;padding:10px 12px;font-size:17px;line-height:1.5}
+.hrow b{color:var(--ac)}.hrow .n{float:right;font-size:26px;font-weight:bold;color:var(--ac)}
+.hvv{pointer-events:none}.hvv input,.hvv select{color:#000;opacity:1}
+.ver{text-align:center;color:#888;font-size:13px;margin-top:30px}
+.pyr{margin:8px 0}.pr{display:flex;justify-content:center}
+.bk{display:inline-block;width:64px;height:44px;border:2px solid #b5651d;background:#ffd9a8;margin:2px;text-align:center;line-height:40px;font-weight:bold;font-size:21px;border-radius:6px;box-sizing:border-box}
+.bk input[type=text]{width:56px;height:36px;border:0;background:#fff;font-size:20px;padding:0;margin-top:1px}
+table.tt{border-collapse:collapse;margin:8px 0}
+table.tt td{border:1px solid #333;width:62px;height:42px;text-align:center;padding:0;font-size:19px}
+table.tt td.hd{background:#ffe0a8;font-weight:bold}
+table.tt input[type=text]{width:100%;box-sizing:border-box;height:40px;border:0;border-radius:0;background:transparent;font-size:19px;padding:0}
+.tipp{background:#eaffea;border-left:5px solid #1a9c46;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:17px;line-height:1.5}
+.intro{background:#fff;font-size:18px;line-height:1.6}.intro h3{margin:4px 0}.intro .tr{margin:6px 0;padding:6px 10px;background:#eaffea;border-radius:8px}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
+.fx span{position:absolute;top:-60px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.fxb{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(0);font-size:40px;font-weight:bold;color:#fff;background:var(--ac);padding:16px 28px;border-radius:24px;box-shadow:0 4px 16px #0005;z-index:100;pointer-events:none;text-align:center;animation:pop 2.6s ease forwards}
+@keyframes pop{15%{transform:translate(-50%,-50%) scale(1.15)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+button.hb{font-size:15px;padding:6px 12px;background:#e0a800;margin:6px 0 0}
+.hlp{display:none;background:#fff7e0;border:2px dashed #e0a800;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:17px;line-height:1.5}.hlp.show{display:block}
+</style></head><body>
+<div id="home"><div style="width:100%"><h1>📚 Wer lernt heute?</h1></div>
+<div class="av e1" onclick="openP('e')"><div class="e">👧</div><div class="n">Emilia</div><div class="k">2. Klasse · Mathe, Plus &amp; Minus, Minus-Tricks, Deutsch</div></div>
+<div class="av l1" onclick="openP('l')"><div class="e">👦</div><div class="n">Lukas</div><div class="k">4. Klasse · Musik, Mathe &amp; Deutsch</div></div>
+<div class="ver" style="width:100%">Version 10 · Neu: Hilfe-Knopf bei Plus &amp; Minus (erklärt einen leichten Rechenweg)</div></div>
+<div id="app">
+<h1 id="ti"></h1>
+<div class="bar tabs" id="tabs"></div>
+<div class="bar lvb" id="lvb"></div>
+<div class="bar"><button onclick="neu()">🔄 Neuer Test</button><button class="g" onclick="auswerten()">✅ Auswerten</button><button onclick="showHist()" style="background:#e08a00">📊 Verlauf</button><button class="gr" onclick="home()">🏠 Wechseln</button></div>
+<div id="sc"></div><p class="hint" id="hint"></p><div id="o"></div><div id="hv"></div></div>
+<script>
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)];
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const norm=s=>String(s).toLowerCase().replace(/\s+/g,'').replace(/[.,!]$/,'');
+const eq=(v,a)=>/^\d+$/.test(a)?String(v).replace(/[\s.]/g,'')==a:norm(v)==norm(a);
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v.slice(-4000)))}catch(e){}}};
+let LV='e';try{LV=localStorage.getItem('lv')||'e'}catch(e){}
+let prof='e',sub='m',testId='';
+const E=()=>prof=='l'&&LV=='e';
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+''}
+function keyOf(h){const d=document.createElement('div');d.innerHTML=h;
+ d.querySelectorAll('.grp').forEach(g=>{g.textContent=[...g.children].map(c=>c.textContent).sort().join('|')});
+ d.querySelectorAll('select').forEach(s=>{s.replaceWith(document.createTextNode('['+[...s.options].map(o=>o.text).sort().join('|')+']'+s.dataset.a))});
+ d.querySelectorAll('input').forEach(i=>{i.replaceWith(document.createTextNode('{'+(i.dataset.a||'')+'}'))});
+ d.querySelectorAll('.sol,.hlp,button').forEach(x=>x.remove());return d.innerHTML.replace(/\s+/g,' ')}
+const I=(a,w)=>`<input type="text" class="${w?'w':''}" data-a="${a}" maxlength="40" autocomplete="off" autocapitalize="off" inputmode="${/^\d+$/.test(a)?'numeric':'text'}">`;
+const C=(opts,a)=>`<span class="grp" data-a="${a}">${opts.map(o=>`<span class="opt" onclick="pick(this)" data-v="${o}">${o}</span>`).join('')}</span>`;
+const SEL=(a,o)=>`<select data-a="${a}"><option value="">–</option>${sh(o).map(x=>`<option>${x}</option>`).join('')}</select>`;
+const D=()=>`<span class="hfbox">✏️ Im Heft gemacht? Bitte von Mama/Papa kontrollieren lassen: <b>Wurde es richtig gelöst?</b><br><span class="grp hf" data-a="Ja"><span class="opt" onclick="pick(this)" data-v="Ja">✅ Ja, richtig</span><span class="opt" onclick="pick(this)" data-v="Nein">❌ Nein, nicht richtig</span></span></span>`;
+const SB=h=>`<br><button class="sb" onclick="this.nextElementSibling.classList.toggle('show')">👀 Lösung zum Kontrollieren zeigen/verstecken</button><div class="sol">${h}</div>`;
+function pick(e){e.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');e.closest('.hfbox')&&e.closest('.hfbox').classList.remove('miss');if(e.parentNode.classList.contains('rf'))upd()}
+function upd(){const w=document.getElementById('rfw');if(!w)return;w.textContent=[...document.querySelectorAll('.rf')].map(g=>{const s=g.querySelector('.sel');return s?s.dataset.l:'_'}).join(' ')}
+const gaps=t=>t.replace(/\{([^}]+)\}/g,(m,s)=>{const o=s.split('|');return SEL(o[0],o)});
+const toMm=l=>l.u=='mm'?l.v:l.u=='cm'?l.v*10:l.v*1000,str=l=>l.v+' '+l.u;
+function len(){const u=P(['mm','cm','m']);return u=='mm'?{v:R(2,15)*5,u}:u=='cm'?{v:R(1,30),u}:{v:R(1,5),u}}
+function grid(w,h,s,inner){let g='';for(let i=0;i<=w;i++)g+=`<line x1="${i*s}" y1="0" x2="${i*s}" y2="${h*s}" stroke="#9bc"/>`;for(let j=0;j<=h;j++)g+=`<line x1="0" y1="${j*s}" x2="${w*s}" y2="${j*s}" stroke="#9bc"/>`;
+ return `<svg viewBox="0 0 ${w*s} ${h*s}" style="width:100%;max-width:${w*s}px;background:#fff;border:1px solid #88a">${g}${inner}</svg>`}
+const poly=(pts,s,c)=>`<polyline points="${pts.map(q=>q[0]*s+','+q[1]*s).join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;
+const qm=(q,s)=>`<text x="${q[0]*s+8}" y="${q[1]*s-4}" font-size="22" fill="#d22">?</text>`;
+
+const M={
+vergleich(){let a,b;do{a=len();b=len()}while(toMm(a)==toMm(b));const w=P(['länger','kürzer']);
+ const r=(w=='länger')==(toMm(a)>toMm(b))?a:b;return `Was ist <b>${w}</b>? ${C([str(a),str(b)],str(r))}`},
+umrechnen(){const k=P([0,1,2]);if(k==0){const c=R(1,9);return `${c} cm = ${I(c*10)} mm`}
+ if(k==1){const m=R(1,5);return `${m} m = ${I(m*100)} cm`}const c=R(2,9)*10;return `${c} mm = ${I(c/10)} cm`},
+einheit(){const o=P([['Die Länge eines Bleistifts','cm'],['Die Länge eines Fußballfelds','m'],['Die Dicke einer Münze','mm'],['Die Höhe eines Zimmers','m'],['Die Länge eines Gummibärchens','mm'],['Die Breite eines Hefts','cm'],['Die Länge eines Autos','m'],['Die Länge eines Radiergummis','cm'],['Die Länge einer Ameise','mm'],['Die Höhe eines Hauses','m'],['Die Breite einer Tür','cm'],['Die Länge einer Straße','m'],['Die Dicke eines Buches','cm']]);
+ return `Welche Einheit passt? ${o[0]}: ${C(['mm','cm','m'],o[1])}`},
+ordnen(){const u=P(['cm','mm']);const s=new Set();while(s.size<4)s.add(R(2,40));const a=[...s];const up=P([true,false]);const so=[...a].sort((x,y)=>up?x-y:y-x);
+ return `Ordne ${up?'vom <b>kürzesten</b> zum längsten':'vom <b>längsten</b> zum kürzesten'} (nur Zahlen):<br>${a.join(' ')} ${u}<br>${so.map(v=>I(v)).join(' , ')} ${u}`},
+ordnen2(){const m=R(1,3),c=R(5,90),mm=R(2,9)*10;const it=[[m*100,m+' m'],[c,c+' cm'],[mm/10,mm+' mm']];const so=[...it].sort((a,b)=>a[0]-b[0]);
+ return `Ordne vom kürzesten zum längsten (mit Einheit, z. B. 5 cm):<br><b>${sh(it).map(x=>x[1]).join(' &nbsp; ')}</b><br>${so.map(x=>I(x[1],1)).join(' , ')}`},
+messen(){const L=R(2,12),W=40,x0=20;let t='';
+ for(let i=0;i<=13;i++)t+=`<line x1="${x0+i*W}" y1="50" x2="${x0+i*W}" y2="68" stroke="#000"/><text x="${x0+i*W}" y="85" font-size="13" text-anchor="middle">${i}</text>`;
+ return `Wie lang ist die rote Strecke?<br><svg viewBox="0 0 560 95" style="width:100%;max-width:560px"><rect x="${x0}" y="50" width="${13*W}" height="22" fill="#ffe9a8" stroke="#000"/>${t}<line x1="${x0}" y1="25" x2="${x0+L*W}" y2="25" stroke="#d22" stroke-width="4"/></svg><br>Länge: ${I(L)} cm`},
+strecke(){const m=R(0,1);return `Zeichne eine Strecke von <b>${m?R(3,15)+' cm':R(1,12)*5+' mm'}</b> ins Heft.<br>${D()}`},
+form(){const f=P(['Rechteck','Dreieck','Kreis','Quadrat']);
+ if(f=='Rechteck'){const a=R(4,9),b=R(2,a-1);return `Zeichne ein <b>Rechteck</b> ins Heft: ${a} cm lang, ${b} cm breit.<br>${D()}`}
+ if(f=='Quadrat')return `Zeichne ein <b>Quadrat</b> ins Heft mit Seitenlänge ${R(2,7)} cm.<br>${D()}`;
+ if(f=='Dreieck')return `Zeichne ein <b>Dreieck</b> ins Heft mit den Seiten ${R(3,6)} cm, ${R(3,6)} cm und ${R(3,6)} cm.<br>${D()}`;
+ return `Zeichne einen <b>Kreis</b> ins Heft (Zirkel, Münze oder Schablone).<br>${D()}`},
+ecken(){const f=P([['Rechteck',4],['Quadrat',4],['Dreieck',3],['Kreis',0]]);return `Wie viele Ecken hat ein <b>${f[0]}</b>? ${I(f[1])}`},
+nachzeichnen(){const S=28,T=[[[0,3],[0,6],[4,6],[4,3],[2,0],[0,3],[4,3]],[[0,2],[3,2],[3,0],[6,3],[3,6],[3,4],[0,4],[0,2]],[[0,0],[2,0],[2,4],[5,4],[5,6],[0,6],[0,0]],[[0,6],[0,4],[2,4],[2,2],[4,2],[4,0],[6,0],[6,6],[0,6]],[[3,0],[6,3],[3,6],[0,3],[3,0]],[[2,0],[4,0],[4,2],[6,2],[6,4],[4,4],[4,6],[2,6],[2,4],[0,4],[0,2],[2,2],[2,0]],[[0,6],[3,0],[6,6],[0,6]]];
+ const ox=R(1,4),pts=P(T).map(q=>[q[0]+ox,q[1]+1]);
+ return `Zeichne die Figur genau ab (Gitterkästchen im Matheheft). Starte beim <b style="color:#1a9c46">grünen Punkt</b>.<br>${grid(11,8,S,poly(pts,S,'#d22')+`<circle cx="${pts[0][0]*S}" cy="${pts[0][1]*S}" r="6" fill="#1a9c46"/>`)}<br>${D()}`},
+muster(){const k=P(['zig','trep','kae']),S=22;
+ if(k=='zig'){const a=R(1,3),st=R(1,2),W=16,H=7;const all=[];for(let i=0;i*st<=W;i++)all.push([i*st,i%2?H-1-a:H-1]);const q=all.slice(0,5);
+  return `Setze das Muster fort (ins Heft, Gitterkästchen) bis zum Ende der Zeile.<br>${grid(W,H,S,poly(q,S,'#d22')+qm(q[4],S))}<br>${D()}${SB(grid(W,H,S,poly(all,S,'#999')+poly(q,S,'#d22')))}`}
+ if(k=='trep'){const s=R(1,2),W=16,H=8;const all=[[0,H]];let x=0,y=H;while(x<W&&y>0){y-=s;all.push([x,y]);x+=s;all.push([x,y])}const q=all.slice(0,7);
+  return `Setze die Treppe fort (ins Heft, Gitterkästchen).<br>${grid(W,H,S,poly(q,S,'#d22')+qm(q[6],S))}<br>${D()}${SB(grid(W,H,S,poly(all,S,'#999')+poly(q,S,'#d22')))}`}
+ const pat=P([[1,1,0],[1,0],[1,0,0],[1,1,0,0],[1,0,1,1]]),N=14,Cc=30;let q='',s='';
+ for(let i=0;i<N;i++){const f=pat[i%pat.length];if(f)s+=`<rect x="${i*Cc}" y="0" width="${Cc}" height="${Cc}" fill="#2d7ff9"/>`;if(i<8&&f)q+=`<rect x="${i*Cc}" y="0" width="${Cc}" height="${Cc}" fill="#2d7ff9"/>`}
+ return `Male das Muster weiter an (ins Heft, eine Zeile mit ${N} Kästchen).<br>${grid(N,1,Cc,q)}<br>${D()}${SB(grid(N,1,Cc,s))}`},
+hunderter(){const s=R(0,5)*10+1,rows=4;let t='<table class="h">';const bl=new Set();while(bl.size<6)bl.add(R(0,rows*10-1));
+ for(let r=0;r<rows;r++){t+='<tr>';for(let c=0;c<10;c++){const i=r*10+c,v=s+i;if(v>100){t+='<td></td>';continue}t+=bl.has(i)?`<td class="bl">${I(v)}</td>`:`<td>${v}</td>`}t+='</tr>'}
+ return `Hundertertafel: Trage die fehlenden Zahlen in die gelben Felder ein.<br>${t}</table>`},
+nachbar(){const n=R(11,89);const k=P([['direkt unter',n+10],['direkt über',n-10],['rechts neben',n+1],['links neben',n-1]]);return `In der Hundertertafel: Welche Zahl steht ${k[0]} der <b>${n}</b>? ${I(k[1])}`},
+plus10(){const n=R(21,79),p=P([10,-10,20,-20]);return `${n} ${p>0?'+':'−'} ${Math.abs(p)} = ${I(n+p)}`}
+};
+const dist=(n,a,b)=>{const s=new Set();while(s.size<n)s.add(R(a,b));return sh([...s])};
+function propagate(rows,kn){let ch=true;while(ch){ch=false;for(let r=0;r<rows-1;r++)for(let i=0;i<=r;i++){const a=kn[r][i],b=kn[r+1][i],c=kn[r+1][i+1];const n=(a?1:0)+(b?1:0)+(c?1:0);
+ if(n==2){if(!a)kn[r][i]=true;else if(!b)kn[r+1][i]=true;else kn[r+1][i+1]=true;ch=true}}}return kn.every(rw=>rw.every(Boolean))}
+function pyr(rows,hideN){let v;
+ do{const bt=Array.from({length:rows},()=>rows==3?R(3,20):R(2,10));v=[];v[rows-1]=bt;for(let r=rows-2;r>=0;r--){v[r]=[];for(let i=0;i<=r;i++)v[r][i]=v[r+1][i]+v[r+1][i+1]}}while(v[0][0]>100);
+ const cells=[];v.forEach((rw,r)=>rw.forEach((_,i)=>cells.push([r,i])));let hide=[];
+ for(let t=0;t<800;t++){hide=sh(cells).slice(0,hideN);const kn=v.map((rw,r)=>rw.map((_,i)=>!hide.some(h=>h[0]==r&&h[1]==i)));if(propagate(rows,kn))break}
+ let h='<div class="pyr">';
+ for(let r=0;r<rows;r++){h+='<div class="pr">'+v[r].map((x,i)=>hide.some(q=>q[0]==r&&q[1]==i)?`<span class="bk"><input type="text" data-a="${x}" inputmode="numeric" maxlength="3" autocomplete="off"></span>`:`<span class="bk">${x}</span>`).join('')+'</div>'}
+ return `Rechenpyramide: Jeder Stein ist die <b>Summe</b> der zwei Steine darunter. Ergänze die fehlenden Zahlen.${h}</div>`}
+const PM={
+pm1(){const k=R(0,5);let a,b,op;
+ if(k==0){op='+';a=R(11,79);b=R(1,Math.floor((100-a)/10))*10}
+ else if(k==1){op='−';a=R(31,99);b=R(1,Math.floor((a-1)/10))*10}
+ else if(k==2){op='+';const x=R(1,8),u=R(1,8);a=x*10+u;b=R(1,9-u)}
+ else if(k==3){op='−';const x=R(1,9),u=R(2,9);a=x*10+u;b=R(1,u)}
+ else if(k==4){op=P(['+','−']);if(op=='+'){const x=R(1,8),u=R(2,9);a=x*10+u;b=R(11-u,9)}else{const x=R(1,9),u=R(1,8);a=x*10+u;b=R(u+1,9)}}
+ else{op=P(['+','−']);if(op=='+'){a=R(12,70);b=R(11,100-a)}else{a=R(40,99);b=R(11,a-10)}}
+ return `${a} ${op} ${b} = ${I(op=='+'?a+b:a-b)}`},
+stufe(){if(R(0,1)){const x=R(1,8),u=R(3,9),b=R(11-u,9),a=x*10+u,s1=10-u,s2=b-s1;
+  return `<b>${a} + ${b}</b> – erst bis zum nächsten Zehner, dann den Rest:<br>${a} + ${b} = ${a} + ${I(s1)} + ${I(s2)} = ${I(a+b)}`}
+ const x=R(2,9),u=R(1,8),b=R(u+1,9),a=x*10+u;
+ return `<b>${a} − ${b}</b> – erst bis zum vollen Zehner zurück, dann den Rest:<br>${a} − ${b} = ${a} − ${I(u)} − ${I(b-u)} = ${I(a-b)}`},
+ergaenzen(){const k=R(0,2);
+ if(k==0){const a=R(1,99);return `Ergänze bis 100:<br>${a} + ${I(100-a)} = 100`}
+ if(k==1){const a=R(1,89),t=(Math.floor(a/10)+1)*10;return `Ergänze bis zum nächsten Zehner:<br>${a} + ${I(t-a)} = ${t}`}
+ const a=R(5,95);return `100 − ${a} = ${I(100-a)}`},
+umkehr(){if(R(0,1)){const a=R(10,70),b=R(10,100-a),c=a+b;return R(0,1)?`${a} + ${b} = ${c}<br>Umkehraufgabe: ${c} − ${b} = ${I(a)}`:`${a} + ${b} = ${c}<br>Umkehraufgabe: ${c} − ${a} = ${I(b)}`}
+ const c=R(10,60),b=R(10,40),a=c+b;return `${a} − ${b} = ${c}<br>Umkehraufgabe: ${c} + ${b} = ${I(a)}`},
+vergleich(){const op=P(['+','−']);let a,b,l;if(op=='+'){a=R(10,60);b=R(10,100-a);l=a+b}else{a=R(40,99);b=R(10,a-5);l=a-b}
+ const r=Math.max(0,l+P([-10,-5,0,0,5,10]));const ans=l<r?'&lt;':l>r?'&gt;':'=';
+ return `Setze <b>&lt;</b>, <b>&gt;</b> oder <b>=</b> ein:<br><b>${a} ${op} ${b}</b> &nbsp;?&nbsp; <b>${r}</b><br>${C(['&lt;','=','&gt;'],ans)}`},
+pyr3(){return pyr(3,3)},
+pyr4(){return pyr(4,5)},
+tab(){const plus=R(0,1)==0,mode=R(0,2);let top,left;
+ if(plus){if(mode==0){top=dist(4,1,5).map(x=>x*10);left=dist(4,1,9)}else{top=dist(4,5,45);left=dist(4,5,45)}}
+ else{if(mode==0){left=dist(4,5,9).map(x=>x*10);top=dist(4,1,9)}else{left=dist(4,50,99);top=dist(4,5,45)}}
+ const val=(i,j)=>plus?left[i]+top[j]:left[i]-top[j];
+ let hl=-1,ht=-1;if(mode==2){hl=R(0,3);ht=R(0,3)}
+ const cand=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(i!=hl&&j!=ht)cand.push([i,j]);
+ const hid=sh(cand).slice(0,mode==2?4:6);const isH=(i,j)=>hid.some(q=>q[0]==i&&q[1]==j);
+ let h='<table class="tt"><tr><td class="hd">'+(plus?'+':'−')+'</td>'+top.map((x,j)=>`<td class="hd">${j==ht?I(x):x}</td>`).join('')+'</tr>';
+ for(let i=0;i<4;i++){h+=`<tr><td class="hd">${i==hl?I(left[i]):left[i]}</td>`;for(let j=0;j<4;j++)h+=`<td>${isH(i,j)?I(val(i,j)):val(i,j)}</td>`;h+='</tr>'}
+ return `${plus?'Plus':'Minus'}-Tabelle: Rechne <b>linke Zahl ${plus?'+':'−'} obere Zahl</b> und trage die fehlenden Zahlen ein.${mode==2?' Auch zwei Randzahlen fehlen.':''}${h}</table>`},
+sachpm(){const k=R(0,3);let a,b,q,r,u;
+ if(k==0){a=R(10,60);b=R(5,100-a);r=a+b;q=`Mia hat ${a} Sticker. Sie bekommt ${b} dazu. Wie viele Sticker hat sie jetzt?`;u='Sticker'}
+ else if(k==1){a=R(30,99);b=R(5,a-5);r=a-b;q=`Im Bus sitzen ${a} Kinder. An der Haltestelle steigen ${b} Kinder aus. Wie viele Kinder sind noch im Bus?`;u='Kinder'}
+ else if(k==2){a=R(30,99);b=R(5,a-5);r=a-b;q=`Tom hat ${a} Euro gespart. Er kauft ein Buch für ${b} Euro. Wie viel Geld hat er noch?`;u='Euro'}
+ else{a=R(10,60);b=R(10,100-a);r=a+b;q=`Auf dem Hof leben ${a} Hühner und ${b} Enten. Wie viele Tiere sind das zusammen?`;u='Tiere'}
+ return `${q}<br>Antwort: ${I(r)} ${u}`}
+};
+
+const HLP={
+plus(a,b){const ua=a%10,y=b-b%10,v=b%10;
+ if(v==0)return `Die Einer bleiben stehen. Rechne nur die Zehner: ${a/10|0} Zehner + ${b/10} Zehner = ? Zehner.`;
+ if(b<10&&ua+b<=9)return `Die Zehner bleiben stehen. Rechne nur die Einer: ${ua} + ${b} = ?<br>Setze dann die Zehnerzahl davor.`;
+ if(b<10){const s1=10-ua;return `Gehe über den vollen Zehner, in zwei Schritten:<br>1) ${a} + ${s1} = ${a+s1} (bis zum vollen Zehner)<br>2) Du hast schon ${s1} dazugetan, es fehlen noch ${b-s1}: ${a+s1} + ${b-s1} = ?`}
+ const m=a+y;return `Zerlege ${b} in ${y} und ${v}:<br>1) ${a} + ${y} = ${m}<br>2) ${m} + ${v} = ?${(m%10)+v>9?'<br>Reichen die Einer nicht, gehe wieder erst bis zum vollen Zehner und dann den Rest.':''}`},
+minus(a,b){const ua=a%10,y=b-b%10,v=b%10;
+ if(v==0)return `Die Einer bleiben stehen. Rechne nur die Zehner: ${a/10|0} Zehner − ${b/10} Zehner = ? Zehner.`;
+ if(b<10&&ua>=b&&ua>0)return `Die Zehner bleiben stehen. Rechne nur die Einer: ${ua} − ${b} = ?<br>Setze dann die Zehnerzahl davor.`;
+ if(b<10&&ua==0)return `Nimm einen Zehner weg und zerlege ihn:<br>1) 10 − ${b} = ?<br>2) Die übrigen Zehner sind ${a-10}.<br>3) ${a-10} + (Ergebnis von 1) = ?`;
+ if(b<10){return `Gehe zurück bis zum vollen Zehner, in zwei Schritten:<br>1) ${a} − ${ua} = ${a-ua}<br>2) Du hast schon ${ua} abgezogen, es fehlen noch ${b-ua}: ${a-ua} − ${b-ua} = ?`}
+ const m=a-y;return `Zerlege ${b} in ${y} und ${v}:<br>1) ${a} − ${y} = ${m}<br>2) ${m} − ${v} = ?${(m%10)<v?'<br>Reichen die Einer nicht, gehe zurück bis zum vollen Zehner und dann den Rest.':''}`},
+op(a,o,b){return o=='+'?HLP.plus(+a,+b):HLP.minus(+a,+b)},
+make(k,g){
+ const t=g.replace(/<input[^>]*>/g,'□').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ');let m,x='';
+ if(k=='pm1'||k=='stufe'){m=t.match(/(\d+) ([+−]) (\d+)/);if(m)x=HLP.op(m[1],m[2],m[3])}
+ else if(k=='vergleich'){m=t.match(/(\d+) ([+−]) (\d+)/);if(m)x='<b>Schritt 1:</b> Rechne zuerst die linke Seite aus.<br>'+HLP.op(m[1],m[2],m[3])+'<br><b>Schritt 2:</b> Vergleiche dein Ergebnis mit der Zahl rechts. Das Zeichen öffnet sich zur größeren Zahl, wie ein hungriges Maul.'}
+ else if(k=='ergaenzen'){
+  if(m=t.match(/100 − (\d+)/)){const a=+m[1];x=`100 − ${a} ist dasselbe wie: ${a} + ? = 100.<br>`+HLP.erg(a,100)}
+  else if(m=t.match(/(\d+) \+ □ = (\d+)/)){x=HLP.erg(+m[1],+m[2])}}
+ else if(k=='umkehr'){x='Plus und Minus sind Gegenspieler: Was man dazugetan hat, kann man wieder wegnehmen.<br>Beispiel: 20 + 30 = 50, dann 50 − 30 = 20.<br>Schau genau: Welche Zahl fehlt unten? Sie steht schon in der Aufgabe oben.'}
+ else if(k=='pyr3'||k=='pyr4'){x='Suche einen Stein, bei dem du zwei Zahlen kennst.<br>Fehlt der obere Stein: Rechne Plus (die zwei Steine darunter).<br>Fehlt ein unterer Stein: Rechne Minus. Nimm den Stein darüber und ziehe den Nachbarn ab.<br>Beispiel: oben 12, unten links 5: 12 − 5 = 7 steht unten rechts.'}
+ else if(k=='tab'){const p=/Plus-Tabelle/.test(t);x=p?'Linke Zahl + obere Zahl = Zahl im Feld. Rechne Zeile für Zeile.<br>Fehlt eine Zahl am Rand: Nimm ein ausgefülltes Feld in der Zeile oder Spalte. Feld-Zahl − die andere Randzahl = fehlende Randzahl.':'Linke Zahl − obere Zahl = Zahl im Feld. Rechne Zeile für Zeile.<br>Fehlt eine Zahl am Rand: Obere Zahl fehlt? Linke Zahl − Feld-Zahl. Linke Zahl fehlt? Feld-Zahl + obere Zahl.'}
+ else if(k=='sachpm'){const n=t.match(/\d+/g);if(n){const p=/dazu|zusammen/.test(t);x=`<b>Was weißt du?</b> ${n[0]} und ${n[1]}.<br><b>Plus oder Minus?</b> Wörter wie „dazu“ oder „zusammen“ heißen Plus. Wörter wie „aussteigen“, „kauft“ oder „noch“ heißen Minus. Hier: <b>${p?'Plus':'Minus'}</b>.<br>`+HLP.op(n[0],p?'+':'−',n[1])}}
+ if(!x)return '';
+ return `<button class="hb" onclick="this.nextElementSibling.classList.toggle('show')">💡 Hilfe</button><div class="hlp">${x}</div>`},
+erg(a,t){const u=a%10;
+ if(t==100){if(u==0)return `Wie viele Zehner fehlen von ${a} bis 100? Zähle in Zehnerschritten hoch.`;const s1=10-u;return `Gehe in zwei Schritten:<br>1) ${a} + ${s1} = ${a+s1} (bis zum vollen Zehner)<br>2) ${a+s1} + ? = 100<br>3) Zähle beide Teile zusammen: ${s1} + ?`}
+ return `Schau nur auf die Einer-Ziffer ${u}. Wie viel fehlt bis 10? 10 − ${u} = ?`}
+};
+['pm1','stufe','ergaenzen','umkehr','vergleich','pyr3','pyr4','tab','sachpm'].forEach(k=>{const f=PM[k];PM[k]=()=>{const g=f();return g+HLP.make(k,g)}});
+const TEXTE=[
+{t:'Mia hat einen kleinen Hund. Er heißt Bello. Jeden Morgen geht Mia mit Bello in den Park. Dort spielt Bello gern mit dem roten Ball.',q:[['Wie heißt der Hund?',['Bello','Max','Rex'],'Bello'],['Wohin gehen sie?',['in die Schule','in den Park','zum Supermarkt'],'in den Park'],['Welche Farbe hat der Ball?',['blau','grün','rot'],'rot']]},
+{t:'Am Samstag backt Opa einen Kuchen. Tom hilft ihm dabei. Sie brauchen Mehl, Eier und Zucker. Nach einer Stunde riecht es in der ganzen Küche gut.',q:[['Wer backt den Kuchen?',['Opa','Mama','Tante Lisa'],'Opa'],['Wer hilft?',['Tom','Mia','Papa'],'Tom'],['Wie lange dauert es?',['eine Stunde','zwei Tage','eine Minute'],'eine Stunde']]},
+{t:'Im Winter schneit es oft. Die Kinder bauen einen Schneemann. Er bekommt eine Möhre als Nase und einen Schal um den Hals. Am Abend ist der Schneemann ganz allein im Garten.',q:[['Was ist die Nase des Schneemanns?',['ein Stock','eine Möhre','ein Apfel'],'eine Möhre'],['Wo steht der Schneemann?',['im Garten','im Haus','in der Schule'],'im Garten'],['In welcher Jahreszeit spielt die Geschichte?',['Sommer','Winter','Frühling'],'Winter']]},
+{t:'Lena fährt mit dem Fahrrad zur Schule. Heute regnet es. Sie zieht ihre gelbe Jacke an und nimmt den Helm mit. In der Schule wartet ihre Freundin Anna schon auf sie.',q:[['Wie kommt Lena zur Schule?',['mit dem Bus','mit dem Fahrrad','zu Fuß'],'mit dem Fahrrad'],['Wie ist das Wetter?',['sonnig','windig','regnerisch'],'regnerisch'],['Wer wartet in der Schule?',['Anna','Mia','Oma'],'Anna']]},
+{t:'Der Igel schläft im Winter in einem Laubhaufen. Im Herbst frisst er viel, damit er dick wird. Im Frühling wacht er wieder auf und sucht Käfer und Würmer.',q:[['Wo schläft der Igel?',['im Laubhaufen','im Teich','im Baum'],'im Laubhaufen'],['Wann wacht er auf?',['im Herbst','im Frühling','im Sommer'],'im Frühling'],['Was frisst er im Frühling?',['Käfer und Würmer','Pizza','Gras'],'Käfer und Würmer']]},
+{t:'Nina besucht ihre Oma auf dem Bauernhof. Dort gibt es zwei Kühe, drei Schweine und viele Hühner. Nina darf die Hühner füttern und die frischen Eier einsammeln.',q:[['Wen besucht Nina?',['ihre Oma','ihre Lehrerin','ihre Tante'],'ihre Oma'],['Wie viele Schweine gibt es?',['zwei','drei','vier'],'drei'],['Was sammelt Nina ein?',['Äpfel','Eier','Blumen'],'Eier']]},
+{t:'Jonas hat Geburtstag. Er wird heute acht Jahre alt. Seine Freunde kommen am Nachmittag. Sie spielen im Garten und essen Schokokuchen.',q:[['Wie alt wird Jonas?',['sieben','acht','neun'],'acht'],['Wann kommen die Freunde?',['am Morgen','am Nachmittag','am Abend'],'am Nachmittag'],['Was essen sie?',['Schokokuchen','Eis','Nudeln'],'Schokokuchen']]},
+{t:'Im Zoo gibt es einen großen Elefanten. Er trinkt jeden Tag viel Wasser mit seinem Rüssel. Die Kinder winken ihm zu. Danach gehen sie zu den Affen.',q:[['Womit trinkt der Elefant?',['mit dem Rüssel','mit den Ohren','mit dem Schwanz'],'mit dem Rüssel'],['Was machen die Kinder?',['Sie winken','Sie schlafen','Sie singen'],'Sie winken'],['Wohin gehen sie danach?',['zu den Affen','nach Hause','zu den Löwen'],'zu den Affen']]},
+{t:'Es ist Herbst. Die Blätter an den Bäumen werden bunt und fallen zu Boden. Paul und Sara sammeln Kastanien. Daraus basteln sie kleine Tiere.',q:[['Welche Jahreszeit ist es?',['Herbst','Frühling','Sommer'],'Herbst'],['Was sammeln Paul und Sara?',['Kastanien','Muscheln','Steine'],'Kastanien'],['Was basteln sie?',['kleine Tiere','Mützen','Kuchen'],'kleine Tiere']]},
+{t:'Ben ist krank und liegt im Bett. Mama bringt ihm Tee und eine warme Suppe. Am Nachmittag liest sie ihm eine Geschichte vor. Am nächsten Tag geht es Ben schon besser.',q:[['Wo liegt Ben?',['im Bett','im Garten','im Auto'],'im Bett'],['Was bringt Mama?',['Tee und Suppe','Eis und Kuchen','Saft und Brot'],'Tee und Suppe'],['Wie geht es Ben am nächsten Tag?',['besser','schlechter','gleich'],'besser']]}];
+const REIM=[['Haus','Maus',['Tisch','Hund']],['Hose','Dose',['Jacke','Schuh']],['Katze','Tatze',['Hund','Ball']],['Tisch','Fisch',['Stuhl','Bett']],['Hand','Sand',['Fuß','Arm']],['Ball','Stall',['Tür','Blume']],['Rose','Hose',['Baum','Auto']],['Bein','Stein',['Hand','Tisch']],['Kind','Wind',['Baum','Buch']],['Hut','Mut',['Schal','Ofen']],['Nase','Vase',['Auge','Mund']],['Kuh','Schuh',['Pferd','Zaun']],['Licht','Gesicht',['Dunkel','Nacht']]];
+const ART=[['Hund','der'],['Katze','die'],['Haus','das'],['Tisch','der'],['Blume','die'],['Auto','das'],['Sonne','die'],['Baum','der'],['Buch','das'],['Schule','die'],['Ball','der'],['Fenster','das'],['Löffel','der'],['Gabel','die'],['Messer','das'],['Mond','der'],['Tasche','die'],['Pferd','das'],['Stuhl','der'],['Lampe','die'],['Bett','das'],['Apfel','der'],['Tür','die'],['Heft','das']];
+const SIL=[['Sonne',2],['Schmetterling',3],['Ball',1],['Banane',3],['Auto',2],['Fahrrad',2],['Kindergarten',4],['Hund',1],['Schokolade',4],['Computer',3],['Elefant',3],['Tür',1],['Schule',2],['Marmelade',4],['Krokodil',3],['Nashorn',2],['Haus',1],['Regenbogen',4],['Schaukel',2],['Apfelbaum',3]];
+const PASST=[['Apfel','Birne','Banane','Tisch','Tisch'],['Hund','Katze','Pferd','Stuhl','Stuhl'],['rot','blau','Buch','grün','Buch'],['Auto','Fahrrad','Zug','Wolke','Wolke'],['Mama','Papa','Oma','Lampe','Lampe'],['Tisch','Stuhl','Bett','Apfel','Apfel'],['Rose','Tulpe','Nelke','Hammer','Hammer'],['Montag','Dienstag','Freitag','Sommer','Sommer'],['Geige','Flöte','Trommel','Messer','Messer'],['Pferd','Kuh','Schaf','Auto','Auto']];
+const WF=[['Der Hund bellt.',true],['Der Fisch fliegt am Himmel.',false],['Im Winter schneit es oft.',true],['Eine Katze hat vier Beine.',true],['Die Sonne scheint nachts.',false],['Kühe geben Milch.',true],['Autos wachsen auf Bäumen.',false],['Eine Woche hat sieben Tage.',true],['Schnee ist warm.',false],['Fische leben im Wasser.',true],['Ein Dreieck hat drei Ecken.',true],['Im Sommer ist es meistens warm.',true],['Vögel haben vier Flügel.',false]];
+const SATZ=[['Ich / Schule / gehe / in / die','Ich gehe in die Schule'],['Hund / Der / bellt / laut','Der Hund bellt laut'],['spielt / Mia / Ball / mit dem','Mia spielt mit dem Ball'],['Wir / essen / Kuchen / gern','Wir essen gern Kuchen'],['Katze / Die / schläft / auf dem Sofa','Die Katze schläft auf dem Sofa'],['Kinder / Die / im Park / spielen','Die Kinder spielen im Park'],['Papa / kocht / Suppe / eine','Papa kocht eine Suppe'],['Der / Vogel / singt / schön','Der Vogel singt schön']];
+const Dd={
+text(){const x=P(TEXTE);return `<b>Lies den Text:</b><div class="txt">${x.t}</div>`+x.q.map((q,i)=>`<div>${i+1}) ${q[0]}<br>${C(sh(q[1]),q[2])}</div>`).join('')},
+reim(){const r=P(REIM);return `Was reimt sich auf <b>${r[0]}</b>? ${C(sh([r[1],...r[2]]),r[1])}`},
+artikel(){const a=P(ART);return `Welcher Artikel passt? ${C(['der','die','das'],a[1])} <b>${a[0]}</b>`},
+silben(){const s=P(SIL);return `Wie viele Silben hat <b>${s[0]}</b>? ${I(s[1])}`},
+passt(){const p=P(PASST);return `Welches Wort passt nicht? ${C(sh(p.slice(0,4)),p[4])}`},
+wf(){const w=P(WF);return `„${w[0]}“ ${C(['stimmt','stimmt nicht'],w[1]?'stimmt':'stimmt nicht')}`},
+satz(){const s=P(SATZ);return `Bringe die Wörter in die richtige Reihenfolge und schreibe den Satz:<br><b>${sh(s[0].split(' / ')).join(' / ')}</b><br>${I(s[1],1).replace('class="w"','class="w" style="width:90%"')}`}
+};
+
+const MS={
+mz(){const a=R(21,99),b=R(1,Math.floor(a/10))*10;
+ return `<b>Zehner abziehen</b><div class="tipp">💡 Nur die Zehner ändern sich, die Einer bleiben stehen.</div>${a} − ${b} = ${I(a-b)}`},
+me(){const x=R(1,9),u=R(2,9),b=R(1,u-1),a=x*10+u;
+ return `<b>Einer abziehen (ohne über den Zehner)</b><div class="tipp">💡 Die Zehner bleiben stehen. Rechne nur mit den Einern.</div>Einer: ${u} − ${b} = ${I(u-b)}<br>${a} − ${b} = ${I(a-b)}`},
+mu(){const x=R(2,9),u=R(1,8),b=R(u+1,9),a=x*10+u;
+ return `<b>Über den Zehner in zwei Schritten</b><div class="tipp">💡 Erst so weit zurück, bis du beim vollen Zehner bist. Dann den Rest abziehen.</div>Du rechnest ${a} − ${b}:<br>Schritt 1: ${a} − ${I(u)} = ${x*10}<br>Schritt 2: ${x*10} − ${I(b-u)} = ${I(a-b)}`},
+mh(){const x=R(2,9),b=R(2,9),a=x*10;
+ return `<b>Voller Zehner minus Einer</b><div class="tipp">💡 Nimm einen Zehner weg und zerlege ihn: 10 − ${b}. Die übrigen Zehner bleiben liegen. Am Ende zusammenzählen.</div>Du rechnest ${a} − ${b}:<br>10 − ${b} = ${I(10-b)}<br>Übrige Zehner: ${a-10}<br>${a-10} + ${10-b} = ${I(a-b)}`},
+mt(){const ue=R(0,1)==1;let x,y,u,v;
+ if(ue){x=R(2,9);y=R(1,x-1);u=R(1,8);v=R(u+1,9)}else{x=R(2,9);y=R(1,x-1);u=R(2,9);v=R(1,u)}
+ const a=x*10+u,b=y*10+v,m=a-y*10;
+ return `<b>Zehner und Einer getrennt abziehen</b><div class="tipp">💡 Zerlege die zweite Zahl: ${b} = ${y*10} + ${v}. Erst die Zehner abziehen, dann die Einer.${ue?' Wenn die Einer nicht reichen: wieder erst bis zum vollen Zehner, dann den Rest.':''}</div>Du rechnest ${a} − ${b}:<br>Schritt 1: ${a} − ${y*10} = ${I(m)}<br>Schritt 2: ${m} − ${v} = ${I(a-b)}`},
+mg(){let lo,hi,t1,t2;
+ do{lo=R(11,79);hi=lo+R(15,45);t1=(Math.floor(lo/10)+1)*10;t2=Math.floor(hi/10)*10}while(lo%10==0||hi>99||hi%10==0||t2<=t1);
+ return `<b>Nach oben zählen</b><div class="tipp">💡 Liegen die Zahlen nah beieinander, ist Zählen leichter: Starte bei der kleinen Zahl und hüpfe hoch bis zur großen. Alle Hüpfer zusammen sind das Ergebnis.</div>Du rechnest ${hi} − ${lo}:<br>${lo} + ${I(t1-lo)} = ${t1}<br>${t1} + ${I(t2-t1)} = ${t2}<br>${t2} + ${I(hi-t2)} = ${hi}<br>Alle Hüpfer zusammen: ${hi} − ${lo} = ${I(hi-lo)}`},
+mk(){const a=R(30,99),b=R(11,a-5),c=a-b;
+ return `<b>Probe mit Plus</b><div class="tipp">💡 Mit Plus kannst du jede Minus-Aufgabe kontrollieren: Ergebnis + abgezogene Zahl muss wieder die erste Zahl sein.</div>${a} − ${b} = ${I(c)}<br>Probe: ${I(c)} + ${b} = ${a}`},
+msach(){const k=R(0,3);let a,b,q,u;
+ if(k==0){a=R(31,99);b=R(6,a-5);q=`In der Klasse sind ${a} Bücher. ${b} Bücher sind ausgeliehen. Wie viele Bücher sind noch da?`;u='Bücher'}
+ else if(k==1){a=R(41,99);b=R(6,a-5);q=`Oma hat ${a} Äpfel gepflückt. ${b} Äpfel gibt sie den Nachbarn. Wie viele Äpfel hat sie noch?`;u='Äpfel'}
+ else if(k==2){a=R(41,99);b=R(6,a-5);q=`Ein Zug hat ${a} Plätze. ${b} Plätze sind besetzt. Wie viele Plätze sind noch frei?`;u='Plätze'}
+ else{a=R(41,99);b=R(6,a-5);q=`Leo hat ${a} Murmeln. Er verliert ${b} Murmeln. Wie viele hat er noch?`;u='Murmeln'}
+ return `<b>Sachaufgabe</b><div class="tipp">💡 Wörter wie „noch“, „übrig“, „verliert“, „frei“ heißen: Minus rechnen. Suche dir einen Trick von oben aus.</div>${q}<br>Rechnung: ${a} − ${b} = ${I(a-b)}<br>Antwort: ${I(a-b)} ${u}`}
+};
+const MSINTRO=`<div class="intro"><h3>🧠 So rechnest du Minus ganz leicht</h3>
+<div class="tr"><b>1. Zehner abziehen:</b> Nur die Zehner ändern sich. 78 − 30 = 48.</div>
+<div class="tr"><b>2. Einer abziehen:</b> Rechne nur die Einer. 78 − 5: 8 − 5 = 3, also 73.</div>
+<div class="tr"><b>3. Über den Zehner:</b> 62 − 7: erst 2 zurück bis 60, dann noch 5 zurück = 55.</div>
+<div class="tr"><b>4. Voller Zehner minus Einer:</b> 50 − 6: 10 − 6 = 4, dazu 40 = 44.</div>
+<div class="tr"><b>5. Zehner und Einer getrennt:</b> 74 − 38: erst 30 weg = 44, dann 8 weg = 36.</div>
+<div class="tr"><b>6. Nach oben zählen:</b> 82 − 78: von 78 bis 80 sind es 2, bis 82 noch 2. Also 4.</div>
+<div class="tr"><b>7. Probe:</b> Ergebnis + abgezogene Zahl = erste Zahl.</div></div>`;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const MA={
+schriftlich(){const t=P(['+','−']);let a,b;
+ if(E()){if(t=='+'){do{a=R(1000,6999);b=R(100,3999)}while(a+b>=10000)}else{a=R(2000,9999);b=R(100,a-100)}}
+ else if(t=='+'){do{a=R(10000,89999);b=R(1000,60000)}while(a+b>=100000)}else{a=R(20000,89999);b=R(1000,a-1000)}
+ return `Schreibe stellengerecht untereinander und rechne schriftlich (im Rechenfeld):<br><b>${fmt(a)} ${t} ${fmt(b)} =</b> ${I(t=='+'?a+b:a-b,1)}`},
+drei(){const e=E();if(R(0,1)){const a=e?R(100,3000):R(1000,60000),b=e?R(100,3000):R(1000,30000),c=e?R(100,3000):R(100,9000);return `Rechne schriftlich auf deinem Weg:<br><b>${fmt(a)} + ${fmt(b)} + ${fmt(c)} =</b> ${I(a+b+c,1)}`}
+ const a=e?R(3000,9000):R(30000,89999),b=e?R(100,2000):R(1000,15000),c=e?R(100,2000):R(100,9000);return `Rechne schriftlich auf deinem Weg:<br><b>${fmt(a)} − ${fmt(b)} − ${fmt(c)} =</b> ${I(a-b-c,1)}`},
+ueberschlag(){const t=P(['+','−']);let a,b;if(E()){if(t=='+'){a=R(100,5000);b=R(100,4000)}else{a=R(1000,9000);b=R(100,a-100)}}
+ else if(t=='+'){a=R(3000,70000);b=R(3000,40000)}else{a=R(2000,9000);b=R(500,a-500)}const r=t=='+'?a+b:a-b;
+ return `Überschlage und kreuze das passende Ergebnis an. Rechne dann genau im Rechenfeld.<br><b>${fmt(a)} ${t} ${fmt(b)}</b><br>${C(sh([r,r-10,r+10].map(fmt)),fmt(r))}`},
+ziffern(){const sub=R(0,1),n=E()?3:R(3,4),lo=10**(n-2);let a,b,c;
+ if(!sub){do{a=R(10**(n-1),10**n-1);b=R(lo,10**n-1)}while(a+b>=10**n);c=a+b}else{a=R(10**(n-1)+lo,10**n-1);b=R(lo,a-lo);c=a-b}
+ const rows=[String(a),String(b),String(c)];const hid=new Set();
+ sh([...Array(n).keys()]).slice(0,E()?2:3).forEach(j=>{const cand=[0,1,2].filter(r=>j<rows[r].length);hid.add(P(cand)+'_'+j)});
+ let h='<table class="z">';
+ for(let r=0;r<3;r++){h+=`<tr class="${r==2?'ln':''}"><td>${r==1?(sub?'−':'+'):''}</td>`;
+  for(let j=n-1;j>=0;j--){const d=rows[r][rows[r].length-1-j];h+=!d?'<td></td>':hid.has(r+'_'+j)?`<td><input type="text" class="dg" data-a="${d}" maxlength="1" inputmode="numeric" autocomplete="off"></td>`:`<td>${d}</td>`}
+  h+='</tr>'}
+ return `Ergänze die fehlenden Ziffern. <small>(Die kleine 1 über der Rechnung ist der Übertrag${sub?' bzw. das Entleihen':''}.)</small><br>${h}</table>`},
+raetsel(){const k=E()?R(0,3):R(0,5);let q,a;
+ if(k==0){const n=R(100,900),v=R(10,60);q=`Meine Zahl erhältst du, wenn du ${n} um ${v} vermehrst.`;a=n+v}
+ else if(k==1){const d=R(3,9),m=R(5,20);q=`Meine Zahl erhältst du, wenn du ${d*m} durch ${d} teilst.`;a=m}
+ else if(k==2){const x=R(10,90);q=`Verdoppele meine Zahl und du erhältst ${2*x}.`;a=x}
+ else if(k==3){const A=R(40,90),B=2*R(E()?2:5,E()?10:20);q=`Subtrahiere von der Zahl ${A} die Hälfte von ${B}.`;a=A-B/2}
+ else if(k==4){const pr=P([[8,9],[6,8],[4,6],[4,5],[3,5],[6,9]]),L=pr[0]*pr[1]/gcd(pr[0],pr[1]),m=R(2,4);const lo=L*m-R(2,L-2),hi=L*m+R(2,L-2);
+  q=`Meine Zahl ist durch ${pr[0]} und ${pr[1]} teilbar, ist größer als ${lo} und kleiner als ${hi}.`;a=L*m}
+ else{const X=R(20,60),Y=R(35,60);q=`Wenn du zu meiner Zahl ${X} addierst, erhältst du das Doppelte von ${Y}.`;a=2*Y-X}
+ return `Löse das Rätsel. Wie heißt meine Zahl?<br><i>${q}</i><br>Meine Zahl: ${I(a,1)}`},
+sach(){const an=P([['der','Elefant','er'],['die','Giraffe','sie'],['das','Nashorn','es'],['das','Zebra','es'],['das','Nilpferd','es'],['das','Kamel','es']]);const w=R(0,1),n=(E()?R(3,10):R(3,20))*10;
+ return `Wie viel ${w?'Liter Wasser':'kg Grünfutter'} brauchte ${an[0]} ${an[1]} pro Woche, wenn ${an[2]} an einem Tag ${n} ${w?'l':'kg'} benötigte?<br><small>Tipp: Eine Woche hat 7 Tage. Rechne im Rechenfeld.</small><br>Antwort: ${I(n*7,1)} ${w?'l':'kg'}`},
+regel(){const t=R(0,3),x=R(2,9),y=P([R(2,9),R(2,9)*10]),u=R(2,9),v=P([R(2,9),R(2,9)*10]);let e,a;
+ if(t==0){e=`${x} · ${y} + ${u} · ${v}`;a=x*y+u*v}
+ else if(t==1){let p=x*y,q=u*v;if(p<q){e=`${u} · ${v} − ${x} · ${y}`;a=q-p}else{e=`${x} · ${y} − ${u} · ${v}`;a=p-q}}
+ else if(t==2){const c=R(10,60);e=`${x} · ${y} + ${c}`;a=x*y+c}
+ else{const m=x*u+R(5,40);e=`${m} − ${x} · ${u}`;a=m-x*u}
+ return `Schreibe die Rechenregel auf (Punkt vor Strich) und rechne:<br><b>${e} =</b> ${I(a,1)}`},
+klammer(){const f=(x,o,y)=>o=='+'?x+y:o=='−'?x-y:x*y;let o1,o2,a,b,c,L,Rr;
+ do{o1=P(['+','−','·']);o2=P(['+','−','·']);a=R(2,9);b=R(2,9);c=R(2,9);L=f(f(a,o1,b),o2,c);Rr=f(a,o1,f(b,o2,c))}while(L==Rr||L<=0||Rr<=0);
+ const left=R(0,1)==1,tg=left?L:Rr;const A=`(${a} ${o1} ${b}) ${o2} ${c}`,B=`${a} ${o1} (${b} ${o2} ${c})`;
+ return `Setze die Klammern so, dass das Ergebnis stimmt:<br><b>${a} ${o1} ${b} ${o2} ${c} = ${tg}</b><br>${C(sh([A,B]),left?A:B)}`},
+loesung(){const k=R(0,3);
+ const tail=(v,w)=>`<br>Die Variable ist eine natürliche Zahl (0, 1, 2, 3, …). Welche ist die <b>${w}</b> Zahl für ${v}?`;
+ if(k==0){const kk=R(2,9),m=R(3,9);return `Finde die Lösungsmenge: <b>x · ${kk} &lt; ${kk*m}</b>${tail('x','größte')} ${I(m-1)}`}
+ if(k==1){const c=R(3,8),d=R(3,8),A=c*d+R(3,15);return `Finde die Lösungsmenge: <b>${A} − t &gt; ${c} · ${d}</b>${tail('t','größte')} ${I(A-c*d-1)}`}
+ if(k==2){const A=R(10,30),B=R(0,4);return `Finde die Lösungsmenge: <b>${A} − a &lt; ${B}</b>${tail('a','kleinste')} ${I(A-B+1)}`}
+ const c=R(6,9),d=R(6,9),K=R(20,c*d-5);return `Finde die Lösungsmenge: <b>${K} + b &gt; ${c} · ${d}</b>${tail('b','kleinste')} ${I(c*d-K+1)}`}
+};
+const SYM=['+','−','·',':','=','(',')',','];
+const OKCH=/[^0-9+−·:=().,×÷*\/-]/g;
+function wgInput(){return `<input class="wgi" inputmode="text" enterkeyhint="next" autocomplete="off" autocapitalize="off" spellcheck="false">`}
+function addCarry(z){
+ const rows=[...z.rows],cols=rows[0].cells.length,plus=rows[1].cells[0].textContent.trim()==='+';
+ const dg=(r,c)=>{const cell=rows[r].cells[c],i=cell.querySelector('input');return Number(i?i.dataset.a:(cell.textContent.trim()||0))};
+ const marks=Array(cols).fill('');let cr=0;
+ for(let c=cols-1;c>1;c--){cr=plus?Number(dg(0,c)+dg(1,c)+cr>=10):Number(dg(0,c)<dg(1,c)+cr);if(cr)marks[c-1]='1'}
+ const line=z.insertRow(0);line.className='carry';marks.forEach(v=>line.insertCell().textContent=v)}
+function bindWk(wk){
+ let act=wk.querySelector('input');const cells=[...wk.querySelectorAll('.wg input')];
+ cells.forEach((i,idx)=>{i.addEventListener('focus',()=>{act=i});
+  i.addEventListener('input',()=>{const v=i.value.replace(OKCH,'');i.value=v.slice(-1);if(i.value&&cells[idx+1])cells[idx+1].focus()})});
+ wk.querySelectorAll('.sym button').forEach(b=>{b.addEventListener('pointerdown',e=>e.preventDefault());
+  b.addEventListener('click',()=>{act.value=b.dataset.s;const n=cells[cells.indexOf(act)+1];(n||act).focus();saveState()})})}
+function addWork(t){
+ const z=t.querySelector('table.z');if(z)addCarry(z);
+ const lay=document.createElement('div'),pr=document.createElement('div'),wk=document.createElement('div');
+ lay.className='wl';pr.className='wp';wk.className='ww';
+ while(t.firstChild)pr.append(t.firstChild);
+ let g='<small>Rechenfeld · eine Ziffer oder ein Zeichen pro Kästchen</small><table class="wg">';
+ for(let r=0;r<7;r++){g+='<tr>'+Array.from({length:9},()=>`<td>${wgInput()}</td>`).join('')+'</tr>'}
+ g+='</table><div class="sym">'+SYM.map(s=>`<button type="button" aria-label="Zeichen ${s}" data-s="${s}">${s}</button>`).join('')+'</div>';
+ wk.innerHTML=g;lay.append(pr,wk);t.append(lay);bindWk(wk)}
+const CASES=['Nominativ','Genitiv','Dativ','Akkusativ'];
+const QW={Nominativ:'Wer oder was?',Genitiv:'Wessen?',Dativ:'Wem?',Akkusativ:'Wen oder was?'};
+const FNAME={Nominativ:'Werfall',Genitiv:'Wesfall',Dativ:'Wemfall',Akkusativ:'Wenfall'};
+const NUMF={Nominativ:'1. Fall',Genitiv:'2. Fall',Dativ:'3. Fall',Akkusativ:'4. Fall'};
+const DEF={Nominativ:{m:'der',f:'die',n:'das'},Genitiv:{m:'des',f:'der',n:'des'},Dativ:{m:'dem',f:'der',n:'dem'},Akkusativ:{m:'den',f:'die',n:'das'}};
+const INDEF={Nominativ:{m:'ein',f:'eine',n:'ein'},Genitiv:{m:'eines',f:'einer',n:'eines'},Dativ:{m:'einem',f:'einer',n:'einem'},Akkusativ:{m:'einen',f:'eine',n:'ein'}};
+const LIV=[{n:'Hund',g:'m',gen:'Hundes'},{n:'Lehrer',g:'m',gen:'Lehrers'},{n:'Bruder',g:'m',gen:'Bruders'},{n:'Vogel',g:'m',gen:'Vogels'},{n:'Opa',g:'m',gen:'Opas'},{n:'Katze',g:'f',gen:'Katze'},{n:'Mutter',g:'f',gen:'Mutter'},{n:'Lehrerin',g:'f',gen:'Lehrerin'},{n:'Schwester',g:'f',gen:'Schwester'},{n:'Oma',g:'f',gen:'Oma'},{n:'Kind',g:'n',gen:'Kindes'},{n:'Pferd',g:'n',gen:'Pferdes'},{n:'Mädchen',g:'n',gen:'Mädchens'}];
+const OBJ=[{n:'Ball',g:'m',gen:'Balles'},{n:'Hut',g:'m',gen:'Hutes'},{n:'Rucksack',g:'m',gen:'Rucksacks'},{n:'Tasche',g:'f',gen:'Tasche'},{n:'Mütze',g:'f',gen:'Mütze'},{n:'Jacke',g:'f',gen:'Jacke'},{n:'Blume',g:'f',gen:'Blume'},{n:'Buch',g:'n',gen:'Buches'},{n:'Auto',g:'n',gen:'Autos'},{n:'Fahrrad',g:'n',gen:'Fahrrads'},{n:'Spielzeug',g:'n',gen:'Spielzeugs'}];
+const ALLN=[...LIV,...OBJ],MN=a=>a.filter(x=>x.g!='f');
+const np=(n,c,ind)=>(ind?INDEF:DEF)[c][n.g]+' '+(c=='Genitiv'?n.gen:n.n);
+function sent(kind){
+ const k=kind==null?(E()?R(0,2):R(0,3)):kind;
+ if(k==0){let v,s,o;const t=P([['jagt',0],['sieht',1],['sucht',1],['findet',1],['besucht',0],['ruft',0],['mag',1],['trägt',1]]);v=t[0];
+  do{s=P(LIV);o=P(t[1]?ALLN:LIV)}while(s==o||(s.g==o.g&&s.g!='m'));
+  const a=np(s,'Nominativ'),b=np(o,'Akkusativ');
+  return {k,segs:[{t:a,c:'Nominativ'},{v},{t:b,c:'Akkusativ'}],qs:[{q:`Wer oder was ${v} ${b}?`,ans:a},{q:`Wen oder was ${v} ${a}?`,ans:b}]}}
+ if(k==1){const v=P(['hilft','gehört','dankt','folgt','gratuliert']);const s=v=='gehört'?P(OBJ):P(LIV);let d;do{d=P(MN(LIV))}while(d==s);
+  const a=np(s,'Nominativ'),b=np(d,'Dativ');
+  return {k,segs:[{t:a,c:'Nominativ'},{v},{t:b,c:'Dativ'}],qs:[{q:`Wer oder was ${v} ${b}?`,ans:a},{q:`Wem ${v} ${a}?`,ans:b}]}}
+ if(k==2){const p=P(OBJ),q=P(MN(LIV)),adj=P(['neu','schön','groß','alt','rot','kaputt']);
+  const a=np(p,'Nominativ'),b=np(q,'Genitiv');
+  return {k,segs:[{t:a,c:'Nominativ'},{t:b,c:'Genitiv'},{v:'ist '+adj}],qs:[{q:`Wessen ${p.n} ist ${adj}?`,ans:b}]}}
+ let s,d,o;const v=P(['gibt','schenkt','zeigt','bringt','leiht']);
+ do{s=P(LIV);d=P(MN(LIV));o=P(OBJ)}while(s==d||(s.g==o.g&&s.g!='m'));
+ const a=np(s,'Nominativ'),b=np(d,'Dativ'),c=np(o,'Akkusativ');
+ return {k:3,segs:[{t:a,c:'Nominativ'},{v},{t:b,c:'Dativ'},{t:c,c:'Akkusativ'}],qs:[{q:`Wer oder was ${v} ${b} ${c}?`,ans:a},{q:`Wem ${v} ${a} ${c}?`,ans:b},{q:`Wen oder was ${v} ${a} ${b}?`,ans:c}]}}
+const showS=(S,hl)=>`<div class="sent">${S.segs.map((g,i)=>{const w=g.t||g.v,x=i==0?cap(w):w;return i==hl?`<u><b>${x}</b></u>`:x}).join(' ')}.</div>`;
+const nps=S=>S.segs.filter(g=>g.t).map(g=>g.t);
+const PRAEP=[['mit','Dativ'],['von','Dativ'],['zu','Dativ'],['bei','Dativ'],['aus','Dativ'],['nach','Dativ'],['seit','Dativ'],['für','Akkusativ'],['durch','Akkusativ'],['gegen','Akkusativ'],['ohne','Akkusativ'],['um','Akkusativ'],['wegen','Genitiv'],['trotz','Genitiv'],['während','Genitiv']];
+const DL={
+fall(){const S=sent();const idx=P(S.segs.map((g,i)=>g.t?i:-1).filter(i=>i>=0));
+ return `In welchem Fall steht die <u>unterstrichene</u> Wortgruppe?${showS(S,idx)}${C(CASES,S.segs[idx].c)}`},
+fragewort(){const c=P(CASES),k=R(0,E()?1:3);
+ if(k==0)return `Mit welcher Frage erfragst du den <b>${c}</b>?<br>${C(sh(CASES.map(x=>QW[x])),QW[c])}`;
+ if(k==1)return `Zu welchem Fall gehört die Frage <b>„${QW[c]}“</b>?<br>${C(CASES,c)}`;
+ if(k==2)return `Der <b>${NUMF[c]}</b> heißt auf Lateinisch ...<br>${C(CASES,c)}`;
+ return `Der <b>${FNAME[c]}</b> ist der ...<br>${C(CASES,c)}`},
+artikelgap(){const c=P(CASES),n=P(c=='Nominativ'||c=='Akkusativ'?ALLN:MN(LIV)),ind=R(0,1)==1,T=ind?INDEF:DEF;
+ const ok=T[c][n.g];const all=[...new Set(['Nominativ','Genitiv','Dativ','Akkusativ'].flatMap(x=>['m','f','n'].map(g=>T[x][g])))];
+ const opts=sh([ok,...sh(all.filter(a=>a!=ok)).slice(0,3)]);const gap=SEL(ok,opts);
+ const form=c=='Genitiv'?n.gen:n.n;
+ const txt={Nominativ:`${gap} ${form} ${P(['wartet','kommt','schläft','ist da'])}.`,Genitiv:`Die Farbe ${gap} ${form} ist schön.`,Dativ:`Ich helfe ${gap} ${form}.`,Akkusativ:`Ich sehe ${gap} ${form}.`}[c];
+ return `Wähle den richtigen Artikel (${NUMF[c]}, ${c}):<div class="sent">${txt}</div>`},
+satzfrage(){const S=sent();const idx=P(S.segs.map((g,i)=>g.t?i:-1).filter(i=>i>=0));
+ return `Mit welcher Frage erfragst du die <u>unterstrichene</u> Wortgruppe?${showS(S,idx)}${C(sh(CASES.map(x=>QW[x])),QW[S.segs[idx].c])}`},
+wer(){const S=sent();const q=P(S.qs);return `Beantworte die Frage mit einer Wortgruppe aus dem Satz.${showS(S,-1)}<b>${q.q}</b><br>${C(sh(nps(S)),q.ans)}`},
+ditrans(){const S=sent(3);const c=P(['Nominativ','Dativ','Akkusativ']);const g=S.segs.find(x=>x.c==c);
+ return `Welche Wortgruppe steht im <b>${c}</b>?${showS(S,-1)}${C(sh(nps(S)),g.t)}`},
+tabelle(){const n=P(MN(ALLN)),ind=R(0,1)==1,T=ind?INDEF:DEF;
+ const row=c=>`<div>${NUMF[c]} (${c}): ${c=='Nominativ'?`<b>${T[c][n.g]}</b>`:I(T[c][n.g])} ${c=='Genitiv'?n.gen:n.n}</div>`;
+ return `Dekliniere: Trage den ${ind?'unbestimmten':'bestimmten'} Artikel ein.<div class="dek">${CASES.map(row).join('')}</div>`},
+praep(){const p=P(E()?PRAEP.filter(x=>x[1]!='Genitiv'):PRAEP);return `Nach der Präposition <b>„${p[0]}“</b> steht ...<br>${C(E()?['Dativ','Akkusativ']:['Genitiv','Dativ','Akkusativ'],p[1])}`}
+};
+const DRF=[['Der Nominativ ist der 1. Fall.',1],['Der Nominativ ist der 4. Fall.',0],['Nach dem Nominativ fragt man mit „Wer oder was?“.',1],['Nach dem Nominativ fragt man mit „Wem?“.',0],
+['Der Genitiv ist der 2. Fall.',1],['Der Dativ ist der 2. Fall.',0],['Nach dem Genitiv fragt man mit „Wessen?“.',1],['Nach dem Genitiv fragt man mit „Wen oder was?“.',0],
+['Der Dativ ist der 3. Fall.',1],['Nach dem Dativ fragt man mit „Wem?“.',1],['Der Akkusativ ist der 4. Fall.',1],['Nach dem Akkusativ fragt man mit „Wen oder was?“.',1],
+['Nach dem Akkusativ fragt man mit „Wessen?“.',0],['Der Akkusativ heißt auch Wenfall.',1],['Der Dativ heißt auch Wenfall.',0],['Der Genitiv heißt auch Wesfall.',1],
+['Der Nominativ heißt auch Werfall.',1],['Der Genitiv heißt auch Wemfall.',0],['In „Der Hund bellt.“ steht „der Hund“ im Nominativ.',1],
+['In „Ich sehe den Hund.“ steht „den Hund“ im Akkusativ.',1],['In „Ich helfe dem Kind.“ steht „dem Kind“ im Akkusativ.',0],['In „Das Fell des Hundes ist weich.“ steht „des Hundes“ im Genitiv.',1],
+['Nach der Präposition „mit“ steht der Akkusativ.',0],['Nach der Präposition „mit“ steht der Dativ.',1],['Nach der Präposition „für“ steht der Akkusativ.',1],
+['Es gibt im Deutschen vier Fälle.',1],['Es gibt im Deutschen nur zwei Fälle.',0],['Der Artikel „dem“ steht im Dativ.',1],['Der Artikel „des“ steht im Dativ.',0],
+['Der Artikel „den“ steht beim männlichen Wort im Akkusativ.',1],['Der Artikel „der“ ist immer Nominativ.',0],['Der Genitiv antwortet auf die Frage „Wem?“.',0],
+['Mit „Wem gehört das Buch?“ fragst du nach dem Dativ.',1],['Mit „Wessen Tasche ist das?“ fragst du nach dem Genitiv.',1]];
+const DWORDS=['NOMINATIV','AKKUSATIV','GENITIV','DATIV','ARTIKEL','SATZGLIED','FALLFRAGE','SUBSTANTIV','DEKLINATION','WENFALL','WEMFALL','WESFALL','WERFALL','PRAEPOSITION'];
+const DWORDSE=['DATIV','GENITIV','ARTIKEL','WENFALL','WEMFALL','WESFALL','WERFALL'];
+const LUECK=[
+'Die Noten schreibt man auf ein Notensystem aus {5|4|6|8} Linien. Am Anfang jeder Zeile steht ein {Notenschlüssel|Taktstrich|Haltebogen}. Der Violinschlüssel heißt auch {G|F|C}-Schlüssel.',
+'Eine ganze Note dauert {4|2|1} Schläge, eine halbe Note {2|1|4} Schläge und eine Viertelnote {1|2|4} Schlag.',
+'Der Takt wird durch {Taktstriche|Pausen|Kreuze} getrennt. Im 4/4-Takt zählt man bis {4|3|2}. Die Taktart steht am {Anfang|Ende} des Stücks.',
+'Ein {Kreuz|b|Auflösungszeichen} erhöht den Ton um einen Halbton. Ein {b|Kreuz|Taktstrich} erniedrigt ihn. Ein {Auflösungszeichen|Haltebogen|Violinschlüssel} hebt beides wieder auf.',
+'Die Tonleiter C-Dur hat {keine|drei|fünf} Vorzeichen. Sie besteht nur aus den {weißen|schwarzen} Tasten des Klaviers. Von C bis zum nächsten C liegt eine {Oktave|Quinte|Terz}.',
+'Die Töne heißen C, D, E, F, G, A und {H|J|K}. Der Bassschlüssel heißt auch {F|G|A}-Schlüssel. Er wird für {tiefe|hohe} Töne benutzt.',
+'Ein Punkt hinter einer Note verlängert sie um die {Hälfte|Länge einer Pause|Viertelnote}. Ein {Haltebogen|Taktstrich|Kreuz} verbindet zwei gleiche Töne zu einem langen Ton. Eine {Pause|Note} bedeutet Stille.',
+'Der {Violinschlüssel|Bassschlüssel} wird für hohe Töne benutzt. Er beginnt auf der {zweiten|fünften|ersten} Linie und kreist den Ton {G|C|F} ein.',
+'Zwischen {E und F|C und D|G und A} sowie zwischen {H und C|D und E|A und H} liegt in der C-Dur-Tonleiter nur ein Halbton. Alle anderen Schritte sind {Ganztöne|Halbtöne|Oktaven}.',
+'Eine Viertelpause dauert {einen|zwei|vier} Schlag. Eine ganze Pause füllt im 4/4-Takt {den ganzen|einen halben} Takt. Die Zeichen für Stille heißen {Pausen|Noten|Vorzeichen}.',
+'Zwei {Achtelnoten|Halbe Noten|Ganze Noten} dauern zusammen so lang wie eine Viertelnote. Der 3/4-Takt hat {drei|vier|zwei} Zählzeiten. Der Dirigent {leitet|spielt nur} das Orchester.',
+'Eine Dur-Tonleiter hat {acht|fünf|zwölf} Töne, wenn man den oberen Grundton mitzählt. Sie klingt meist {fröhlich|traurig}. Die Moll-Tonleiter klingt meist {traurig|fröhlich}.'];
+const LUECKE_IDX=[0,1,2,4,5,6];
+const NS=['C','D','E','F','G','A','H','C','D','E','F','G','A'];
+function staff(clef,idx){const bot=100,x=150;let g='';for(let k=0;k<5;k++)g+=`<line x1="10" y1="${bot-k*12}" x2="250" y2="${bot-k*12}" stroke="#222" stroke-width="1.5"/>`;
+ const y=bot-idx*6;if(idx==-2)g+=`<line x1="${x-16}" y1="${y}" x2="${x+16}" y2="${y}" stroke="#222" stroke-width="1.5"/>`;
+ const up=idx<4;g+=`<ellipse cx="${x}" cy="${y}" rx="8" ry="6" transform="rotate(-20 ${x} ${y})" fill="#222"/><line x1="${up?x+7:x-7}" y1="${y}" x2="${up?x+7:x-7}" y2="${up?y-34:y+34}" stroke="#222" stroke-width="2"/>`;
+ g+=clef=='v'?`<text x="18" y="112" font-size="72" font-family="'Noto Music','Segoe UI Symbol','Apple Symbols',serif">𝄞</text>`:`<text x="18" y="84" font-size="52" font-family="'Noto Music','Segoe UI Symbol','Apple Symbols',serif">𝄢</text>`;
+ return `<svg viewBox="0 0 260 150" style="width:100%;max-width:300px;background:#fff;border:1px solid #ccd">${g}<text x="130" y="144" font-size="13" text-anchor="middle" fill="#666">${clef=='v'?'Violinschlüssel':'Bassschlüssel'}</text></svg>`}
+const INST=[['Geige','Streichinstrument'],['Cello','Streichinstrument'],['Bratsche','Streichinstrument'],['Kontrabass','Streichinstrument'],['Querflöte','Holzblasinstrument'],['Klarinette','Holzblasinstrument'],['Oboe','Holzblasinstrument'],['Fagott','Holzblasinstrument'],['Trompete','Blechblasinstrument'],['Posaune','Blechblasinstrument'],['Tuba','Blechblasinstrument'],['Waldhorn','Blechblasinstrument'],['Pauke','Schlaginstrument'],['Triangel','Schlaginstrument'],['Xylophon','Schlaginstrument'],['Becken','Schlaginstrument'],['Klavier','Tasteninstrument'],['Orgel','Tasteninstrument']];
+const BEGR=[['piano (p)','leise'],['forte (f)','laut'],['allegro','schnell'],['adagio','langsam'],['andante','gehend'],['crescendo','lauter werdend'],['decrescendo','leiser werdend'],['mezzoforte (mf)','mittellaut'],['ritardando','langsamer werdend'],['accelerando','schneller werdend'],['fortissimo (ff)','sehr laut'],['pianissimo (pp)','sehr leise'],['presto','sehr schnell'],['largo','breit und langsam']];
+const BEGRE=[['piano (p)','leise'],['forte (f)','laut'],['allegro','schnell'],['adagio','langsam'],['crescendo','lauter werdend'],['decrescendo','leiser werdend']];
+const ML={
+lueck(){const L=E()?LUECKE_IDX.map(i=>LUECK[i]):LUECK;return `<b>Lückentext:</b> Wähle das richtige Wort.<br>`+gaps(P(L))},
+note(){const c=P(['v','b']);const idx=E()?R(0,8):(c=='v'?R(-2,8):R(0,8));const a=c=='v'?NS[idx+2]:['G','A','H','C','D','E','F','G','A'][idx];
+ return `Wie heißt diese Note?<br>${staff(c,idx)}<br>${C(sh([a,...sh(['C','D','E','F','G','A','H'].filter(x=>x!=a)).slice(0,3)]),a)}`},
+werte(){
+ if(E()){if(R(0,1)){const x=P([[2,1,'halbe Note','Viertelnote',1],[1,1,'Viertelnote','Viertelnote',2]]);const n=x[4]==1?'Viertelnote':'halbe Note';
+   return `4/4-Takt: ${x[2]} + ${x[3]} + <b>?</b> = ein voller Takt. Welche Note fehlt?<br>${C(sh(['Viertelnote','halbe Note','ganze Note']),n)}`}
+  const B=P([['ganze Note',4],['halbe Note',2]]);return `Wie viele Viertelnoten dauern so lang wie eine ${B[0]}? ${I(B[1])}`}
+ const nm={0.5:'Achtelnote',1:'Viertelnote',2:'halbe Note',3:'punktierte halbe Note'};
+ if(R(0,1)){let a,b,r;do{a=P([2,1,0.5]);b=P([2,1,0.5]);r=4-a-b}while(!nm[r]);const n=x=>x==2?'halbe Note':x==1?'Viertelnote':'Achtelnote';
+  return `4/4-Takt: ${n(a)} + ${n(b)} + <b>?</b> = ein voller Takt. Welche Note fehlt?<br>${C(sh(Object.values(nm)),nm[r])}`}
+ const B=P([['ganze Note',4],['halbe Note',2],['Viertelnote',1]]),S=P([['Viertelnote',1],['Achtelnote',0.5]]);
+ if(B[1]<=S[1])return ML.werte();return `Wie viele ${S[0]}n dauern so lang wie eine ${B[0]}? ${I(B[1]/S[1])}`},
+tonl(){const L=['C','D','E','F','G','A','H','C'];const g=sh([1,2,3,4,5,6]).slice(0,E()?R(1,2):R(1,3));
+ return `Ergänze die Tonleiter C-Dur (Buchstaben eintragen):<br><b style="font-size:24px">${L.map((x,i)=>g.includes(i)?I(x):x).join(' – ')}</b>`},
+stufe(){const L=['C','D','E','F','G','A','H','C'];const n=R(2,7);return `Welcher Ton ist der <b>${n}. Ton</b> der C-Dur-Tonleiter?<br>${C(sh([L[n-1],...sh(L.filter(x=>x!=L[n-1])).slice(0,3)]),L[n-1])}`},
+ganzhalb(){const p=P([['C','D','Ganzton'],['E','F','Halbton'],['H','C','Halbton'],['F','G','Ganzton'],['A','H','Ganzton'],['D','E','Ganzton'],['G','A','Ganzton']]);
+ return `Welcher Schritt ist das auf den weißen Tasten: <b>${p[0]} → ${p[1]}</b>?<br>${C(['Halbton','Ganzton'],p[2])}`},
+halbpos(){return `In einer Dur-Tonleiter liegen die Halbtonschritte zwischen ...<br>${C(sh(['3. und 4. sowie 7. und 8. Ton','1. und 2. sowie 5. und 6. Ton','2. und 3. sowie 6. und 7. Ton','4. und 5. sowie 7. und 8. Ton']),'3. und 4. sowie 7. und 8. Ton')}`},
+vz(){const k=P([['C-Dur','keine'],['G-Dur','1 Kreuz (fis)'],['D-Dur','2 Kreuze (fis, cis)'],['F-Dur','1 b (b)']]);
+ return `Welche Vorzeichen hat <b>${k[0]}</b>?<br>${C(sh(['keine','1 Kreuz (fis)','2 Kreuze (fis, cis)','1 b (b)']),k[1])}`},
+inst(){const x=P(INST);return `Zu welcher Gruppe gehört die/der/das <b>${x[0]}</b>?<br>${C(['Streichinstrument','Holzblasinstrument','Blechblasinstrument','Schlaginstrument','Tasteninstrument'],x[1])}`},
+begr(){const B=E()?BEGRE:BEGR;const x=P(B);const all=B.map(a=>a[1]);
+ return `Was bedeutet <b>${x[0]}</b>?<br>${C(sh([x[1],...sh(all.filter(a=>a!=x[1])).slice(0,3)]),x[1])}`}
+};
+const RF=[['Das Notensystem hat 5 Linien.',1],['Das Notensystem hat 6 Linien.',0],['Der Violinschlüssel heißt auch G-Schlüssel.',1],['Der Bassschlüssel heißt auch G-Schlüssel.',0],
+['Eine halbe Note dauert doppelt so lang wie eine Viertelnote.',1],['Eine Achtelnote dauert länger als eine Viertelnote.',0],['Eine ganze Note dauert im 4/4-Takt vier Schläge.',1],['Der 3/4-Takt hat vier Zählzeiten.',0],
+['Ein Kreuz erhöht einen Ton um einen Halbton.',1],['Ein b erhöht einen Ton um einen Halbton.',0],['Die C-Dur-Tonleiter hat keine Vorzeichen.',1],['Die C-Dur-Tonleiter hat drei Kreuze.',0],
+['Zwischen E und F liegt ein Halbton.',1],['Zwischen C und D liegt ein Halbton.',0],['Das Zeichen f bedeutet laut.',1],['Das Zeichen p bedeutet laut.',0],['Allegro bedeutet schnell.',1],['Adagio bedeutet schnell.',0],
+['Taktstriche teilen die Noten in Takte.',1],['Eine Geige gehört zu den Blasinstrumenten.',0],['Eine Trompete ist ein Blechblasinstrument.',1],['Ein Punkt hinter einer Note verlängert sie um die Hälfte.',1],
+['Ein Haltebogen verkürzt eine Note.',0],['Der Ton H liegt zwischen A und C.',1],['Eine Oktave hat acht Töne, wenn man den oberen Ton mitzählt.',1],['Moll klingt oft trauriger als Dur.',1],['Der Dirigent spielt immer Trompete.',0],['Der Violinschlüssel wird für sehr tiefe Töne benutzt.',0],
+['Ein Cello gehört zu den Streichinstrumenten.',1],['Eine Pauke gehört zu den Tasteninstrumenten.',0],['Das Zeichen crescendo bedeutet: immer lauter werden.',1],['Das Zeichen decrescendo bedeutet: immer lauter werden.',0],
+['Eine Viertelpause bedeutet: einen Schlag lang still sein.',1],['Zwei Achtelnoten dauern so lang wie eine halbe Note.',0],['Der Bassschlüssel wird für tiefe Töne benutzt.',1],['Die Querflöte ist ein Holzblasinstrument.',1],['Ein Auflösungszeichen hebt ein Kreuz oder ein b wieder auf.',1],['Das Klavier hat nur schwarze Tasten.',0]];
+const WORDS=['TONLEITER','VIOLINE','KLAVIER','MELODIE','TAKTSTRICH','HALBTON','OKTAVE','DIRIGENT','KONZERT','ORCHESTER','NOTENLINIE','SCHLUESSEL','TROMPETE','SAXOFON'];
+const WORDSE=['VIOLINE','KLAVIER','MELODIE','HALBTON','OKTAVE','KONZERT','TROMPETE','SAXOFON'];
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function rf(cfg){const kw='rfw_'+cfg.id+(E()?'e':''),ks='rfs_'+cfg.id+(E()?'e':'');const W=E()?cfg.wordsE:cfg.words;
+ let ws=store.get(kw);let wp=W.filter(w=>!ws.includes(w));if(!wp.length){ws=[];wp=W}const word=P(wp);store.set(kw,ws.concat(word));
+ let used=store.get(ks);let pool=cfg.pool.filter(s=>!used.includes(s[0]));if(pool.length<word.length){used=[];pool=cfg.pool}
+ const st=sh(pool).slice(0,word.length);store.set(ks,used.concat(st.map(s=>s[0])));
+ const rows=st.map((s,i)=>{const L=word[i];let o;do{o=AB[R(0,25)]}while(o==L);const lr=s[1]?L:o,lf=s[1]?o:L;
+  return `<div class="rfs">${i+1}. ${s[0]}<br><span class="grp rf" data-a="${s[1]?'Richtig':'Falsch'}"><span class="opt" onclick="pick(this)" data-v="Richtig" data-l="${lr}">Richtig <small>${lr}</small></span><span class="opt" onclick="pick(this)" data-v="Falsch" data-l="${lf}">Falsch <small>${lf}</small></span></span></div>`}).join('');
+ return `<b>Richtig oder falsch?</b> Hinter jeder Antwort steht ein Buchstabe. Sind alle Antworten richtig, ergeben die Buchstaben der Reihe nach das <b>Lösungswort</b> (${word.length} Buchstaben).<div id="rfw"></div>${rows}<div class="win" id="win">🎉 Lösungswort: ${word} 🎉</div>`}
+
+const PROF={
+e:{name:'👧 Emilia – 2. Klasse',cls:'',subs:{m:{l:'🔢 Mathe',g:M,hint:'Heft-Aufgaben: erst im Heft lösen, kontrollieren lassen und dann „Ja/Nein“ antworten.',
+  plan:['vergleich','vergleich','umrechnen','umrechnen','einheit','ordnen','ordnen2','messen','messen','strecke','strecke','form','form','ecken','nachzeichnen','nachzeichnen','muster','muster','hunderter','nachbar','plus10']},
+ pm:{l:'➕ Plus & Minus',g:PM,hint:'Plus und Minus bis 100: Rechnen, Rechenpyramide und Rechentabelle. Alles direkt in der App ausfüllen.',
+  plan:['pm1','pm1','pm1','stufe','stufe','ergaenzen','ergaenzen','umkehr','vergleich','pyr3','pyr3','pyr4','tab','tab','sachpm','sachpm']},
+ ms:{l:'➖ Minus-Tricks',g:MS,intro:MSINTRO,hint:'Minus bis 100 mit leichten Rechenwegen. Lies zuerst den Kasten oben, dann rechne Schritt für Schritt.',
+  plan:['mz','me','mu','mu','mh','mh','mt','mt','mg','mg','mk','msach']},
+ d:{l:'📖 Deutsch',g:Dd,hint:'Lesetest: Text lesen und Fragen beantworten.',plan:['text','text','reim','reim','artikel','artikel','artikel','silben','silben','passt','wf','wf','satz']}}},
+l:{name:'👦 Lukas – 4. Klasse',cls:'l',subs:{mu:{l:'🎵 Musik',g:ML,hint:'Notenlehre · Notenschlüssel · Tonleiter · Instrumente · Lösungswort',
+  plan:['lueck','lueck','note','note','note','note','werte','werte','tonl','stufe','ganzhalb','halbpos','vz','inst','inst','begr','begr'],
+  planE:['lueck','lueck','note','note','note','werte','tonl','stufe','ganzhalb','inst','begr'],rf:{id:'mu',pool:RF,words:WORDS,wordsE:WORDSE}},
+ ma:{l:'🔢 Mathe',g:MA,work:true,hint:'Rechne im Rechenfeld (Ziffern und Zeichen + − · : = ( ) ) und trage das Ergebnis in das Antwortfeld ein. Das Rechenfeld zählt nicht für die Note.',
+  plan:['schriftlich','schriftlich','schriftlich','drei','drei','ueberschlag','ueberschlag','ziffern','ziffern','raetsel','raetsel','sach','sach','regel','regel','klammer','klammer','loesung','loesung'],
+  planE:['schriftlich','schriftlich','drei','ueberschlag','ziffern','raetsel','raetsel','sach','sach']},
+ de:{l:'📖 Deutsch',g:DL,hint:'Die vier Fälle: Nominativ (Wer oder was?), Genitiv (Wessen?), Dativ (Wem?), Akkusativ (Wen oder was?)',
+  plan:['fall','fall','fall','fragewort','fragewort','artikelgap','artikelgap','artikelgap','satzfrage','satzfrage','wer','wer','ditrans','ditrans','tabelle','tabelle','praep','praep'],
+  planE:['fall','fall','fall','fragewort','fragewort','satzfrage','wer','wer','praep'],rf:{id:'de',pool:DRF,words:DWORDS,wordsE:DWORDSE}}}}};
+const planOf=s=>(E()&&s.planE)?s.planE:s.plan;
+function renderLv(){const b=document.getElementById('lvb');if(prof!='l'){b.innerHTML='';return}
+ b.innerHTML=`<button class="${LV=='e'?'on':''}" onclick="setLv('e')">🌱 Leicht</button><button class="${LV=='n'?'on':''}" onclick="setLv('n')">🌳 Normal</button>`}
+function setLv(x){LV=x;try{localStorage.setItem('lv',x)}catch(e){}renderLv();neu()}
+/* ===== Zustand sichern (damit nichts verloren geht, wenn die App minimiert wird) ===== */
+function bake(keepIds,dis){const live=[...document.querySelectorAll('#o input,#o select')];const c=document.getElementById('o').cloneNode(true);
+ const cl=[...c.querySelectorAll('input,select')];
+ live.forEach((el,i)=>{const k=cl[i];if(!k)return;
+  if(el.tagName=='SELECT'){[...k.options].forEach((o,j)=>{if(j==el.selectedIndex)o.setAttribute('selected','');else o.removeAttribute('selected')})}
+  else if(el.type=='checkbox'){if(el.checked)k.setAttribute('checked','');else k.removeAttribute('checked')}
+  else k.setAttribute('value',el.value);
+  if(dis)k.setAttribute('disabled','')});
+ let h=c.innerHTML;if(!keepIds)h=h.replace(/ id="[^"]*"/g,'');return h}
+let svT=null;
+function saveState(){
+ if(document.getElementById('app').style.display!='block')return;
+ try{localStorage.setItem('sess',JSON.stringify({prof,sub,testId,LV,o:bake(true,false),sc:document.getElementById('sc').innerHTML,chk:document.body.classList.contains('chk'),hint:document.getElementById('hint').textContent}))}catch(e){}}
+function saveSoon(){clearTimeout(svT);svT=setTimeout(saveState,300)}
+function restore(){let s=null;try{s=JSON.parse(localStorage.getItem('sess')||'null')}catch(e){}
+ if(!s||!PROF[s.prof]||!PROF[s.prof].subs[s.sub]||!s.o)return;
+ prof=s.prof;sub=s.sub;testId=s.testId||String(Date.now());LV=s.LV||LV;
+ const pr=PROF[prof];document.body.className=pr.cls;document.getElementById('home').style.display='none';document.getElementById('app').style.display='block';
+ document.getElementById('ti').textContent=pr.name;buildTabs();renderLv();
+ document.getElementById('o').innerHTML=s.o;document.getElementById('sc').innerHTML=s.sc||'';document.getElementById('hint').textContent=s.hint||'';
+ document.body.classList.toggle('chk',!!s.chk);
+ document.querySelectorAll('#o .ww').forEach(bindWk);upd()}
+document.addEventListener('input',saveSoon,true);
+document.addEventListener('change',saveSoon,true);
+document.addEventListener('click',saveSoon,true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')saveState()});
+window.addEventListener('pagehide',saveState);
+document.addEventListener('freeze',saveState);
+/* ===== Verlauf ===== */
+const hKey=()=>'hist_'+prof;
+function loadH(){try{return JSON.parse(localStorage.getItem(hKey())||'[]')}catch(e){return[]}}
+function saveH(a){a=a.slice(0,10);try{localStorage.setItem(hKey(),JSON.stringify(a))}catch(e){try{localStorage.setItem(hKey(),JSON.stringify(a.map((x,i)=>i>=3?{...x,html:''}:x)))}catch(e2){}}}
+function record(pts,max,n){const s=PROF[prof].subs[sub];const e={tid:testId,t:Date.now(),sub:s.l+(prof=='l'?(LV=='e'?' · 🌱 leicht':' · 🌳 normal'):''),pts,max,note:n,html:bake(false,true)};
+ const a=loadH();const i=a.findIndex(x=>x.tid==testId);if(i>=0)a[i]=e;else a.unshift(e);saveH(a)}
+const dt=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+function showHist(){const a=loadH();const hv=document.getElementById('hv');
+ document.getElementById('o').style.display='none';document.getElementById('sc').style.display='none';hv.style.display='block';
+ let h=`<div class="bar"><button class="gr" onclick="closeHist()">← Zurück zum Test</button></div><h2 style="text-align:center">📊 Letzte Auswertungen (${PROF[prof].name.split(' –')[0]})</h2>`;
+ if(!a.length)h+='<p style="text-align:center">Noch keine Auswertung gespeichert. Starte einen Test und klicke auf „Auswerten“.</p>';
+ else{const avg=a.reduce((s,x)=>s+x.note[0],0)/a.length;h+=`<p style="text-align:center">Durchschnitt der letzten ${a.length}: <b>Note ${avg.toFixed(1).replace('.',',')}</b></p>`;
+  a.forEach((x,i)=>{h+=`<button class="hrow" onclick="showSnap(${i})"><span class="n">${x.note[0]}</span>${dt(x.t)} · <b>${x.sub}</b><br>Note ${x.note[0]} (${x.note[1]}) · ${x.pts} von ${x.max} Punkten (${Math.round(x.pts/x.max*100)} %) · <u>ansehen</u></button>`});
+  h+=`<div class="bar"><button class="gr" onclick="clearH()">🗑️ Verlauf löschen</button></div>`}
+ hv.innerHTML=h;scrollTo(0,0)}
+function showSnap(i){const x=loadH()[i];if(!x)return;const hv=document.getElementById('hv');
+ hv.innerHTML=`<div class="bar"><button class="gr" onclick="showHist()">← Zurück zur Liste</button></div><h3 style="text-align:center">${dt(x.t)} · ${x.sub}<br>Note ${x.note[0]} (${x.note[1]}) · ${x.pts} von ${x.max} Punkten</h3><p class="hint">Grün = richtig, rot = falsch. Deine Antworten sind eingetragen.</p><div class="chk hvv">${x.html||'<p>Die Einzelheiten wurden wegen zu wenig Speicher nicht gespeichert.</p>'}</div><div class="bar"><button class="gr" onclick="showHist()">← Zurück zur Liste</button></div>`;scrollTo(0,0)}
+function closeHist(){document.getElementById('hv').style.display='none';document.getElementById('o').style.display='';document.getElementById('sc').style.display='';scrollTo(0,0)}
+function clearH(){if(confirm('Verlauf wirklich löschen?')){try{localStorage.removeItem(hKey())}catch(e){}showHist()}}
+function home(){closeHist();try{localStorage.removeItem('sess')}catch(e){}document.getElementById('home').style.display='flex';document.getElementById('app').style.display='none';document.body.className='';scrollTo(0,0)}
+function openP(p){prof=p;const pr=PROF[p];document.body.className=pr.cls;document.getElementById('home').style.display='none';document.getElementById('app').style.display='block';
+ document.getElementById('ti').textContent=pr.name;sub=Object.keys(pr.subs)[0];buildTabs();renderLv();neu()}
+function buildTabs(){const pr=PROF[prof];const tb=document.getElementById('tabs');tb.innerHTML='';
+ if(Object.keys(pr.subs).length<2)return;
+ Object.keys(pr.subs).forEach(k=>{const b=document.createElement('button');b.textContent=pr.subs[k].l;b.className=k==sub?'on':'';b.onclick=()=>{sub=k;buildTabs();neu()};tb.appendChild(b)})}
+function orderPlan(p){for(let t=0;t<500;t++){const a=sh(p);if(a.every((x,i)=>i==0||x!=a[i-1]))return a}return sh(p)}
+function neu(){closeHist();testId=String(Date.now());const s=PROF[prof].subs[sub];document.getElementById('hint').textContent=s.hint+(prof=='l'?(LV=='e'?' · 🌱 Leicht: kürzerer Test mit einfacheren Aufgaben.':' · 🌳 Normal: voller Test.'):'');
+ const hk='seen_'+prof+'_'+sub+(E()?'_e':'');const seenArr=store.get(hk);const seen=new Set(seenArr),cur=new Set();
+ const plan=planOf(s);
+ let h=orderPlan(plan).map((k,i)=>{let g,key,n=0;
+  do{g=s.g[k]();key=hash(keyOf(g));n++}while((cur.has(key)||(seen.has(key)&&n<60))&&n<150);
+  cur.add(key);return `<div class="t"><b>${i+1}.</b> ${g}<div class="lo"></div></div>`}).join('');
+ store.set(hk,[...new Set([...seenArr,...cur])]);
+ if(s.intro)h=`<div class="t">${s.intro}</div>`+h;
+ if(s.rf)h+=`<div class="t" id="rfb"><b>${plan.length+1}.</b> ${rf(s.rf)}<div class="lo"></div></div>`;
+ document.getElementById('o').innerHTML=h;
+ if(s.work)document.querySelectorAll('#o .t').forEach(addWork);
+ upd();document.getElementById('sc').textContent='';document.body.classList.remove('chk');scrollTo(0,0);saveState()}
+function note(p){return p>=.92?[1,'sehr gut']:p>=.81?[2,'gut']:p>=.67?[3,'befriedigend']:p>=.50?[4,'ausreichend']:p>=.30?[5,'mangelhaft']:[6,'ungenügend']}
+function celebrate(n){
+ const cfg={1:['Super! Note 1!',['🎉','⭐','🌟','🏆','🎈'],60],2:['Sehr gut! 🌟',['⭐','🌟','✨'],40],3:['Gut gemacht! ⭐',['⭐','✨'],20]}[n];if(!cfg)return;
+ const f=document.createElement('div');f.className='fx';
+ for(let i=0;i<cfg[2];i++){const e=document.createElement('span');e.textContent=cfg[1][i%cfg[1].length];e.style.left=Math.random()*96+'%';e.style.fontSize=(22+Math.random()*22)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';e.style.animationDelay=Math.random()*1.2+'s';f.appendChild(e)}
+ const b=document.createElement('div');b.className='fxb';b.textContent=cfg[0];
+ document.body.append(f,b);setTimeout(()=>{f.remove();b.remove()},4800)}
+function auswerten(){
+ const miss=[...document.querySelectorAll('.hf')].filter(g=>!g.querySelector('.sel'));
+ if(miss.length){document.querySelectorAll('.hf').forEach(g=>g.closest('.hfbox').classList.toggle('miss',!g.querySelector('.sel')));
+  document.getElementById('sc').textContent=`⚠️ Bitte zuerst bei ${miss.length} Heft-Aufgabe(n) antworten: Wurde es richtig gelöst?`;
+  miss[0].closest('.t').scrollIntoView({behavior:'smooth',block:'center'});return}
+ let pts=0,max=0;
+ document.querySelectorAll('#o .t').forEach(t=>{let good=true,items=0,sol=[],hfbad=false;const isRF=t.id=='rfb';
+  t.querySelectorAll('input[type=text]').forEach(i=>{items++;const r=eq(i.value,i.dataset.a);if(r)pts++;i.classList.toggle('f-ok',r);i.classList.toggle('f-no',!r);if(!r){good=false;sol.push(i.dataset.a)}});
+  t.querySelectorAll('select').forEach(i=>{items++;const r=i.value==i.dataset.a;if(r)pts++;i.classList.toggle('f-ok',r);i.classList.toggle('f-no',!r);if(!r){good=false;sol.push(i.dataset.a)}});
+  t.querySelectorAll('.grp').forEach(g=>{items++;const s=g.querySelector('.sel');const r=s&&s.dataset.v==g.dataset.a;if(r)pts++;
+   if(!r){good=false;if(g.classList.contains('hf'))hfbad=true;else if(!isRF)sol.push(g.dataset.a)}
+   g.querySelectorAll('.opt').forEach(o=>{o.classList.remove('f-ok','f-no');if(isRF||g.classList.contains('hf')){if(o.classList.contains('sel'))o.classList.add(r?'f-ok':'f-no')}else if(o.dataset.v==g.dataset.a)o.classList.add('f-ok');else if(o.classList.contains('sel'))o.classList.add('f-no')})});
+  max+=items;if(!items)return;t.classList.toggle('ok',good);t.classList.toggle('no',!good);
+  t.querySelector('.lo').textContent=isRF?'Rot markierte Antworten noch einmal überlegen.':hfbad?'Nochmal im Heft versuchen und kontrollieren lassen.':'Lösung: '+sol.join(', ');
+  if(isRF)document.getElementById('win').style.display=good?'block':'none'});
+ document.body.classList.add('chk');const p=max?pts/max:0,n=note(p);
+ document.getElementById('sc').innerHTML=`<span class="big">Note ${n[0]}</span><br>${n[1]} ${n[0]<=2?'🏆':n[0]<=3?'🌟':'💪'}<br><span style="font-size:18px">${pts} von ${max} Punkten (${Math.round(p*100)} %)</span><br><button onclick="showHist()" style="background:#e08a00;margin-top:8px">📊 Verlauf ansehen</button>`;
+ record(pts,max,n);saveState();scrollTo(0,0);try{celebrate(n[0])}catch(e){}}
+restore();
+</script></body></html>
