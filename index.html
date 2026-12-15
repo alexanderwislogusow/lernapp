@@ -1093,8 +1093,8 @@ const ITEMS=[
  {id:'eis',cat:'effekt',e:'❄️',n:'Eis-Kristall-Rahmen',req:{type:'tests',v:25}}];
 const ITEMCATS=[['kopf','🎩 Auf dem Kopf'],['gesicht','😎 Im Gesicht'],['begleiter','🐾 Begleiter'],['effekt','✨ Effekt & Rahmen']];
 function defaultAvatar(p){return p=='e'
- ?{skin:1,hair:'lang',hairCol:'#b5521c',eyeCol:'#3b2a20',eyes:'rund',mouth:'laecheln',freckles:true,outfit:'kleid',outfitCol:'#ff5d8f',bg:'rosa',owned:[],eq:{kopf:'',gesicht:'',begleiter:'',effekt:''}}
- :{skin:1,hair:'kurz',hairCol:'#3b2a20',eyeCol:'#3b2a20',eyes:'rund',mouth:'grinsen',freckles:false,outfit:'shirt',outfitCol:'#2d7ff9',bg:'himmel',owned:[],eq:{kopf:'',gesicht:'',begleiter:'',effekt:''}}}
+ ?{skin:1,hair:'lang',hairCol:'#b5521c',eyeCol:'#3b2a20',eyes:'rund',mouth:'laecheln',freckles:true,cheeks:true,outfit:'kleid',outfitCol:'#ff5d8f',bg:'rosa',owned:[],eq:{kopf:'',gesicht:'',begleiter:'',effekt:''}}
+ :{skin:1,hair:'kurz',hairCol:'#3b2a20',eyeCol:'#3b2a20',eyes:'rund',mouth:'grinsen',freckles:false,cheeks:true,outfit:'shirt',outfitCol:'#2d7ff9',bg:'himmel',owned:[],eq:{kopf:'',gesicht:'',begleiter:'',effekt:''}}}
 function ensureAvatar(){['e','l'].forEach(p=>{if(!G[p].avatar)G[p].avatar=defaultAvatar(p);
  const a=G[p].avatar;if(!a.owned)a.owned=[];if(!a.eq)a.eq={kopf:'',gesicht:'',begleiter:'',effekt:''}})}
 function avOf(p){ensureAvatar();return G[p].avatar}
@@ -1138,7 +1138,7 @@ function avatarSVG(p,size,celebrate){
  s+=`<rect x="89" y="128" width="22" height="24" rx="8" fill="${skin}"/><circle cx="57" cy="96" r="10" fill="${skin}"/><circle cx="143" cy="96" r="10" fill="${skin}"/>`;
  s+=`<ellipse cx="100" cy="92" rx="45" ry="50" fill="${skin}"/>`;
  if(a.freckles)s+=`<g fill="#c68642" opacity=".75"><circle cx="72" cy="108" r="2.2"/><circle cx="80" cy="112" r="2"/><circle cx="66" cy="113" r="1.8"/><circle cx="128" cy="108" r="2.2"/><circle cx="120" cy="112" r="2"/><circle cx="134" cy="113" r="1.8"/></g>`;
- s+=`<circle cx="66" cy="116" r="8" fill="#ff9eb5" opacity=".55"/><circle cx="134" cy="116" r="8" fill="#ff9eb5" opacity=".55"/>`;
+ if(a.cheeks!==false)s+=`<circle cx="66" cy="116" r="8" fill="#ff9eb5" opacity=".55"/><circle cx="134" cy="116" r="8" fill="#ff9eb5" opacity=".55"/>`;
  /* Augen */
  const ec=a.eyeCol;
  if(a.eyes=='froh')s+=`<path d="M68 96 Q78 86 88 96" stroke="#1c2b4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M112 96 Q122 86 132 96" stroke="#1c2b4a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
@@ -1200,9 +1200,10 @@ function reqProgress(p,it){const g=G[p],r=it.req;
  return `${Math.min(cur,r.v)} von ${r.v}`}
 function avSet(key,val){const a=avOf(pageProf);a[key]=val;saveGame();sndPop();buzz(15);refreshAvatarPage()}
 function avToggleFreckles(){const a=avOf(pageProf);a.freckles=!a.freckles;saveGame();sndPop();refreshAvatarPage()}
+function avToggleCheeks(){const a=avOf(pageProf);a.cheeks=a.cheeks===false;saveGame();sndPop();refreshAvatarPage()}
 function avRandom(){const a=avOf(pageProf);
  a.skin=R(0,SKINS.length-1);a.hair=P(HAIRSTYLES)[0];a.hairCol=P(HAIRCOLS)[0];a.eyeCol=P(EYECOLS)[0];
- a.eyes=P(EYESHAPES)[0];a.mouth=P(MOUTHS)[0];a.freckles=R(0,1)==1;a.outfit=P(OUTFITS)[0];
+ a.eyes=P(EYESHAPES)[0];a.mouth=P(MOUTHS)[0];a.freckles=R(0,1)==1;a.cheeks=R(0,1)==1;a.outfit=P(OUTFITS)[0];
  a.outfitCol=P(OUTFITCOLS);a.bg=P(AVBGS)[0];saveGame();sndGood();buzz([40,30,40]);
  toast('🎲 Überraschung! Wie gefällt dir dein neuer Look?');refreshAvatarPage()}
 function avReset(){if(!confirm('Avatar von '+NAMES[pageProf]+' auf den Anfang zurücksetzen? Freigeschaltete Objekte bleiben erhalten.'))return;
@@ -1238,7 +1239,7 @@ function avatarPageHTML(){const p=pageProf,a=avOf(p),g=G[p];
  <h3 class="avH">🎨 Haarfarbe</h3>${swatches(HAIRCOLS,a.hairCol,'hairCol')}
  <h3 class="avH" id="avFace">👀 Augen</h3>${chips(EYESHAPES,a.eyes,'eyes')}${swatches(EYECOLS,a.eyeCol,'eyeCol')}
  <h3 class="avH">😊 Mund</h3>${chips(MOUTHS,a.mouth,'mouth')}
- <div class="chipRow"><button class="optChip ${a.freckles?'sel':''}" onclick="avToggleFreckles()">✨ Sommersprossen ${a.freckles?'an':'aus'}</button></div>
+ <div class="chipRow"><button class="optChip ${a.freckles?'sel':''}" onclick="avToggleFreckles()">✨ Sommersprossen ${a.freckles?'an':'aus'}</button><button class="optChip ${a.cheeks!==false?'sel':''}" onclick="avToggleCheeks()">🌸 Rote Bäckchen ${a.cheeks!==false?'an':'aus'}</button></div>
  <h3 class="avH" id="avOutfit">👕 Outfit</h3>${chips(OUTFITS,a.outfit,'outfit')}${swatches(OUTFITCOLS,a.outfitCol,'outfitCol')}
  <h3 class="avH">🖼️ Hintergrund</h3>${chips(AVBGS.map(b=>[b[0],b[1]]),a.bg,'bg')}`;
  ITEMCATS.forEach((cat,ci)=>{h+=`<h3 class="avH" ${ci==0?'id="avItems"':''}>${cat[1]}</h3><div class="grid">`;
