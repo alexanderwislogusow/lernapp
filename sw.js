@@ -1,13 +1,16 @@
-const C='lernapp-v36';
+const C='lernapp-v37';
 const RUNTIME='lernapp-whisper-runtime-v1';
 const ASSETS=['./','./index.html','./manifest.json',
-'./whisper-worker.js','./transformers-lib.js',
+'./whisper-worker.js?v=37','./transformers-lib.js',
 './stimmen-deutsch.js',
 './stimmen-eule-1.js','./stimmen-eule-2.js','./stimmen-eule-3.js',
 './stimmen-englisch-1.js','./stimmen-englisch-2.js','./stimmen-englisch-3.js',
 './stimmen-lesen-1.js','./stimmen-lesen-2.js',
 './stimmen-gedicht.js'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+/* Version 37: cache:'reload', damit kein alter Worker/Index aus dem
+   HTTP-Cache in den neuen App-Cache wandert (Handy-Fall 17.12.). */
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(
+ ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(
  ks.filter(k=>k!==C&&k!==RUNTIME&&k!=='transformers-cache').map(k=>caches.delete(k))
 )).then(()=>self.clients.claim()))});
