@@ -1,4 +1,4 @@
-const C='lernapp-v30';
+const C='lernapp-v31';
 const ASSETS=['./','./index.html','./manifest.json',
 './stimmen-deutsch.js',
 './stimmen-eule-1.js','./stimmen-eule-2.js','./stimmen-eule-3.js',
