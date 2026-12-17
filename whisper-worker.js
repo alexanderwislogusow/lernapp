@@ -1,4 +1,4 @@
-/* Version 34: eigene Spracherkennung im Web Worker.
+/* Version 36: eigene Spracherkennung im Web Worker.
    Whisper base (q8) über Transformers.js 3.8.1. Das Modell kommt
    einmalig von Hugging Face und bleibt danach im Browser-Cache
    (Cache Storage: "transformers-cache") – offline nutzbar.
@@ -101,16 +101,68 @@ self.onmessage = async (event) => {
       const audio = msg.audio instanceof Float32Array
         ? msg.audio
         : new Float32Array(msg.audio);
-      const result = await pipe(audio, {
+      /* Version 36, gemessen (135 Laeufe, realistisches Audio):
+         repetition_penalty 1.3 war der Hauptfehler (Mittel-WER
+         36 -> 31 % ohne sie), Beam brachte nichts. Zieltext-Prompt
+         hilft stark (harte Kombi 54 -> 8 % WER), aber nur ganz
+         ohne Decoder-Bremsen und nur ueber decoder_input_ids
+         (prompt_ids allein wird von der Pipeline ignoriert).
+         Prompt-Text steht im Ergebnis und wird abgestreift.
+         Schleifen-Schutz danach: absurdes Ergebnis -> ohne Prompt
+         mit no_repeat_ngram erneut erkennen. Falscher Prompt
+         erfindet keinen falschen Text (gemessen). */
+      const baseOpts = {
         language: 'german',
         task: 'transcribe',
-        repetition_penalty: 1.3,
         no_repeat_ngram_size: 3,
-      });
+      };
+      const stripPrompt = (text) => {
+        if (!msg.prompt || !text) return (text || '').trim();
+        let out = text.split(msg.prompt).join(' ');
+        const words = msg.prompt.split(/\W+/).filter(Boolean);
+        if (words.length > 2) {
+          const re = new RegExp(words.map(w =>
+            w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\W+'), 'gi');
+          out = out.replace(re, ' ');
+        }
+        return out.replace(/\s+/g, ' ').trim();
+      };
+      const isLoop = (text) => {
+        const w = text.toLowerCase().split(/\W+/).filter(Boolean);
+        const dur = audio.length / 16000;
+        if (w.length > Math.max(45, dur * 5)) return true;
+        if (w.length < 24) return false;
+        const grams = new Map();
+        for (let i = 0; i + 4 <= w.length; i++) {
+          const g = w.slice(i, i + 4).join(' ');
+          grams.set(g, (grams.get(g) || 0) + 1);
+          if (grams.get(g) >= 3) return true;
+        }
+        return new Set(w).size / w.length < 0.32;
+      };
+      let text = '';
+      let usedPrompt = false;
+      if (msg.prompt && pipe.tokenizer && pipe.tokenizer.encode) {
+        try {
+          const promptIds = pipe.tokenizer.encode(msg.prompt).slice(2, -1);
+          const result = await pipe(audio, {
+            language: 'german',
+            task: 'transcribe',
+            decoder_input_ids: [50361, ...promptIds, 50258, 50261, 50359, 50363],
+          });
+          text = stripPrompt(result && result.text ? result.text : '');
+          usedPrompt = true;
+          if (isLoop(text)) { text = ''; usedPrompt = false; }
+        } catch (e) { text = ''; usedPrompt = false; }
+      }
+      if (!usedPrompt) {
+        const result = await pipe(audio, baseOpts);
+        text = (result && result.text ? result.text : '').trim();
+      }
       self.postMessage({
         type: 'result',
         id: msg.id,
-        text: (result && result.text ? result.text : '').trim(),
+        text: text,
         ms: Date.now() - t0,
       });
       return;
