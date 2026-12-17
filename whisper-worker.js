@@ -1,4 +1,4 @@
-/* Version 36: eigene Spracherkennung im Web Worker.
+/* Version 37: eigene Spracherkennung im Web Worker.
    Whisper base (q8) über Transformers.js 3.8.1. Das Modell kommt
    einmalig von Hugging Face und bleibt danach im Browser-Cache
    (Cache Storage: "transformers-cache") – offline nutzbar.
@@ -21,6 +21,8 @@ if (env.backends && env.backends.onnx && env.backends.onnx.wasm) {
 
 let asr = null;
 let loading = null;
+let loadedDtype = null;
+const WORKER_VERSION = '37';
 
 /* Der Service Worker kontrolliert den Worker nicht zuverlaessig,
    deshalb laedt der Worker die ONNX-WASM-Dateien selbst ueber den
@@ -61,15 +63,17 @@ async function prepareWasmPaths() {
   return wasmReady;
 }
 
-async function loadModel() {
-  if (asr) return asr;
+async function loadModel(dtype) {
+  dtype = dtype === 'fp16' ? 'fp16' : 'q8';
+  if (asr && loadedDtype === dtype) return asr;
   if (loading) return loading;
+  if (asr && asr.dispose) { try { await asr.dispose(); } catch (e) {} asr = null; }
   await prepareWasmPaths();
   loading = pipeline(
     'automatic-speech-recognition',
     'Xenova/whisper-base',
     {
-      dtype: 'q8',
+      dtype: dtype,
       device: 'wasm',
       progress_callback: (p) => {
         self.postMessage({ type: 'progress', progress: p });
@@ -77,6 +81,7 @@ async function loadModel() {
     }
   ).then((pipe) => {
     asr = pipe;
+    loadedDtype = dtype;
     loading = null;
     return pipe;
   }).catch((err) => {
@@ -91,12 +96,13 @@ self.onmessage = async (event) => {
   try {
     if (msg.type === 'load') {
       const t0 = Date.now();
-      await loadModel();
-      self.postMessage({ type: 'loaded', ms: Date.now() - t0 });
+      await loadModel(msg.dtype);
+      self.postMessage({ type: 'loaded', ms: Date.now() - t0,
+        dtype: loadedDtype, worker: WORKER_VERSION });
       return;
     }
     if (msg.type === 'transcribe') {
-      const pipe = await loadModel();
+      const pipe = await loadModel(msg.dtype);
       const t0 = Date.now();
       const audio = msg.audio instanceof Float32Array
         ? msg.audio
@@ -140,30 +146,56 @@ self.onmessage = async (event) => {
         }
         return new Set(w).size / w.length < 0.32;
       };
+      /* Version 37: Kein stiller Fallback mehr. Alexanders Handy
+         lieferte das Ohne-Prompt-Ergebnis ("Blick aufs Weg im
+         Haarbrat"), waehrend dieselbe Aufnahme mit Prompt hier
+         alle Namen richtig erkennt. Jeder Fallback wird jetzt
+         mit Grund in der Diagnose gemeldet. */
       let text = '';
       let usedPrompt = false;
-      if (msg.prompt && pipe.tokenizer && pipe.tokenizer.encode) {
+      let fallback = '';
+      let raw = '';
+      if (!msg.prompt) fallback = 'kein Prompt von der App geschickt';
+      else if (!pipe.tokenizer || !pipe.tokenizer.encode) {
+        fallback = 'Tokenizer im Worker nicht verfuegbar';
+      } else {
         try {
           const promptIds = pipe.tokenizer.encode(msg.prompt).slice(2, -1);
+          if (!promptIds.length) throw new Error('Prompt-Tokens leer');
           const result = await pipe(audio, {
             language: 'german',
             task: 'transcribe',
             decoder_input_ids: [50361, ...promptIds, 50258, 50261, 50359, 50363],
           });
-          text = stripPrompt(result && result.text ? result.text : '');
+          raw = (result && result.text ? result.text : '').trim();
+          text = stripPrompt(raw);
           usedPrompt = true;
-          if (isLoop(text)) { text = ''; usedPrompt = false; }
-        } catch (e) { text = ''; usedPrompt = false; }
+          if (isLoop(text)) {
+            fallback = 'Prompt-Ergebnis als Schleife verworfen';
+            text = ''; usedPrompt = false;
+          }
+        } catch (e) {
+          fallback = 'Prompt-Fehler: ' + String((e && e.message) || e);
+          text = ''; usedPrompt = false;
+        }
       }
       if (!usedPrompt) {
         const result = await pipe(audio, baseOpts);
-        text = (result && result.text ? result.text : '').trim();
+        raw = (result && result.text ? result.text : '').trim();
+        text = raw;
       }
       self.postMessage({
         type: 'result',
         id: msg.id,
         text: text,
         ms: Date.now() - t0,
+        diag: {
+          worker: WORKER_VERSION,
+          dtype: loadedDtype,
+          usedPrompt: usedPrompt,
+          fallback: fallback,
+          raw: raw.slice(0, 400),
+        },
       });
       return;
     }
