@@ -1,4 +1,4 @@
-const C='lernapp-v35';
+const C='lernapp-v36';
 const RUNTIME='lernapp-whisper-runtime-v1';
 const ASSETS=['./','./index.html','./manifest.json',
 './whisper-worker.js','./transformers-lib.js',
